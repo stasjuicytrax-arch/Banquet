@@ -194,7 +194,7 @@ function layout({ title, description, base = './', current = '', body, home = fa
   <script src="${base}prototype/vendor/ScrollTrigger.min.js" defer></script>
   <script type="module" src="${base}prototype/venue-3d.js?v=4"></script>
   <script src="${base}prototype/home-motion.js?v=6" defer></script>` : ''}
-  ${calculator ? `<script src="${base}prototype/calculator.js" defer></script>` : ''}${current === 'menu' ? `<script src="${base}prototype/menu-calculator.js?v=2" defer></script>` : ''}
+  ${calculator ? `<script src="${base}prototype/calculator.js" defer></script>` : ''}${current === 'menu' ? `<script src="${base}prototype/menu-calculator.js?v=3" defer></script>` : ''}
 </head>
 <body id="top"${home ? ' class="home-page"' : ''}>
   <div class="site-grain" aria-hidden="true"></div>

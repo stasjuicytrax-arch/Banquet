@@ -2,8 +2,12 @@
   const form = document.querySelector('[data-menu-calculator]');
   const guests = form.elements.guests;
   const tableSeats = Number(form.dataset.tableSeats);
+  const sampleGuests = Number(form.dataset.sampleGuests);
   const servicePercent = Number(form.dataset.service);
   const quantities = [...form.querySelectorAll('[data-menu-quantity]')];
+  const sampleButton = form.querySelector('[data-menu-sample]');
+  const sampleNote = form.querySelector('[data-menu-sample-note]');
+  const sampleQuantities = new Set();
   const baseDishes = [...form.querySelectorAll('[data-menu-base]')].map((row) => ({
     label: row.querySelector('[data-menu-base-label]').textContent,
     price: Number(row.dataset.price),
@@ -16,6 +20,7 @@
   const results = Object.fromEntries([...form.querySelectorAll('.menu-layout [data-menu-result]')]
     .map((element) => [element.dataset.menuResult, element]));
   const hint = form.querySelector('[data-menu-hint]');
+  const weightHint = form.querySelector('[data-menu-weight-hint]');
   const status = form.querySelector('[data-menu-status]');
   const clear = form.querySelector('[data-menu-clear]');
   const download = form.querySelector('[data-menu-download]');
@@ -37,6 +42,13 @@
     })),
   }));
   const price = (kopecks) => money.format(kopecks / 100);
+
+  function scaleSample() {
+    if (!guests.validity.valid) return;
+    for (const input of sampleQuantities) {
+      input.value = Math.round(Number(input.dataset.sample) * guests.valueAsNumber / sampleGuests);
+    }
+  }
 
   function showError(field, error, message) {
     error.textContent = message;
@@ -101,6 +113,7 @@
     const subtotal = base + extras;
     const service = Math.round(subtotal * servicePercent / 100);
     const total = subtotal + service;
+    const foodPerGuest = food / guestCount;
     const values = {
       quick: price(total),
       total: price(total),
@@ -109,29 +122,44 @@
       extras: price(extras),
       service: price(service),
       perGuest: price(total / guestCount),
-      food: weight.format(food / guestCount) + ' г',
+      food: weight.format(foodPerGuest) + ' г',
       drinks: volume.format(drinks / guestCount / 1000) + ' л',
     };
     for (const [key, element] of Object.entries(results)) {
       element.textContent = valid ? values[key] : '—';
     }
     hint.hidden = valid;
+    weightHint.hidden = !valid || foodPerGuest <= 2000;
+    sampleNote.hidden = sampleQuantities.size === 0;
     clear.disabled = !hasInput;
     download.disabled = !valid;
-    const announcement = !valid ? hint.textContent : `Итого ${values.total}. На гостя ${values.perGuest}.`;
+    const announcement = !valid ? hint.textContent : `Итого ${values.total}. На гостя ${values.perGuest}.${weightHint.hidden ? '' : ` ${weightHint.textContent}`}`;
     if (status.textContent !== announcement) status.textContent = announcement;
     return { valid, guestCount, tables, values, baseLines, selected };
   }
 
-  form.addEventListener('input', render);
-  form.querySelector('[data-menu-sample]').addEventListener('click', () => {
-    guests.value = form.dataset.sampleGuests;
-    for (const input of quantities) input.value = input.dataset.sample;
+  form.addEventListener('input', (event) => {
+    if (event.target === guests) scaleSample();
+    else sampleQuantities.delete(event.target);
+    render();
+  });
+  sampleButton.addEventListener('click', () => {
+    if (!guests.validity.valid) {
+      guests.focus();
+      return;
+    }
+    sampleQuantities.clear();
+    for (const input of quantities) {
+      input.value = '0';
+      if (Number(input.dataset.sample) > 0) sampleQuantities.add(input);
+    }
+    scaleSample();
     render();
   });
   clear.addEventListener('click', () => {
+    sampleQuantities.clear();
     for (const input of quantities) input.value = '0';
-    form.querySelector('[data-menu-sample]').focus();
+    sampleButton.focus();
     render();
   });
 

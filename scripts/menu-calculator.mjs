@@ -66,9 +66,10 @@ export function menuCalculator() {
             <h3 id="menu-extras-title">Добавить блюда и напитки</h3>
             <p class="menu-extras-note">Указывайте количество дополнительных порций на весь банкет.</p>
             <div class="menu-presets">
-              <button type="button" class="primary plain-button" data-menu-sample>Пример на ${menu.sampleGuests} гостей</button>
+              <button type="button" class="primary plain-button" data-menu-sample>Заполнить пример</button>
               <button type="button" class="menu-clear" data-menu-clear disabled>Очистить добавленное</button>
             </div>
+            <p class="menu-extras-note" data-menu-sample-note hidden>Порции из примера меняются вместе с числом гостей. Введённые вручную количества сохраняются.</p>
             <div class="menu-catalog">
             ${menu.categories.map(({ name, items }) => `<details class="menu-category"${name === 'Салаты' ? ' open' : ''}>
               <summary><span>${escape(name)}</span><span class="menu-category-count" data-menu-category-count></span></summary>
@@ -89,6 +90,7 @@ export function menuCalculator() {
               <div><dt>Напитки на гостя</dt><dd data-menu-result="drinks">0 л</dd></div>
             </dl>
             <p class="menu-receipt-note" data-menu-hint hidden>Проверьте количество гостей и порций.</p>
+            <p class="menu-receipt-note" data-menu-weight-hint hidden>Получилось больше 2 кг еды на гостя. Проверьте число гостей и количество порций.</p>
             <button type="submit" class="primary plain-button" data-menu-download disabled>Скачать расчёт</button>
           </section>
         </div>
