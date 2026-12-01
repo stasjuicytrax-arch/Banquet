@@ -1,0 +1,158 @@
+.page-intro a[href="#menu-calculator"] { margin-top: 20px; }
+
+.menu-calculator { background: var(--gift-surface); }
+#menu-calculator-title { text-wrap: balance; }
+.menu-calculator-intro {
+  max-width: 62ch;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.menu-builder { margin-top: clamp(24px, 4vw, 48px); }
+.menu-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+}
+.menu-guest-field {
+  display: grid;
+  grid-template-columns: auto 84px;
+  gap: 6px 12px;
+  align-items: center;
+  font-weight: 650;
+}
+.menu-guest-field .menu-input-error { grid-column: 1 / -1; }
+.menu-builder input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.menu-builder input[aria-invalid="true"] { border-color: var(--accent-strong); }
+.menu-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.menu-clear {
+  min-height: 44px;
+  padding-inline: 5px;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  cursor: pointer;
+}
+.menu-builder button:disabled { opacity: .64; cursor: default; }
+.menu-input-error { margin-top: 5px; color: var(--accent-strong); font-size: .88rem; font-weight: 650; }
+
+.menu-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, .57fr);
+  align-items: start;
+  gap: clamp(18px, 5vw, 70px);
+}
+.menu-summary-jump { display: none; }
+.menu-catalog { border-top: 1px solid var(--line); }
+.menu-category { border-bottom: 1px solid var(--line); }
+.menu-category summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 22px;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 10px;
+  color: var(--sage-dark);
+  font: 650 clamp(1.05rem, 1.8vw, 1.48rem) / 1.15 var(--display-face);
+  cursor: pointer;
+  list-style: none;
+}
+.menu-category summary::-webkit-details-marker { display: none; }
+.menu-category summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  justify-self: center;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+}
+.menu-category[open] summary::after { margin-top: 4px; rotate: 225deg; }
+.menu-category summary:hover { background: rgb(249 242 238 / .48); }
+.menu-category-count { color: var(--muted); font: 600 .8rem / 1.2 Manrope, sans-serif; }
+.menu-category ul { margin: 0 0 12px; padding: 5px 14px; border-radius: 12px; background: var(--paper); list-style: none; }
+.menu-dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(64px, 78px);
+  align-items: start;
+  gap: 12px;
+  padding-block: 12px;
+}
+.menu-dish + .menu-dish { border-top: 1px solid var(--line); }
+.menu-dish label { display: block; font-weight: 650; overflow-wrap: anywhere; }
+.menu-dish-meta { margin-top: 3px; color: var(--muted); font-size: .9rem; }
+
+.menu-receipt {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  padding: clamp(19px, 3.1vw, 38px);
+  border-radius: 14px clamp(35px, 5vw, 68px) 14px 14px;
+  color: var(--paper);
+  background: var(--graphite);
+}
+.menu-total {
+  margin-top: 7px;
+  font: 650 clamp(2.1rem, 3.8vw, 3.55rem) / 1.06 var(--display-face);
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.menu-receipt-note { margin-top: 7px; color: var(--surface); font-size: .88rem; }
+.menu-receipt-lines { margin: 18px 0; }
+.menu-receipt-lines div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  padding-block: 8px;
+  border-top: 1px solid rgb(249 242 238 / .32);
+  font-size: .92rem;
+}
+.menu-receipt-lines dd { margin: 0; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.menu-receipt button { margin-top: 12px; }
+.menu-receipt button:focus-visible { outline-color: var(--paper); }
+.menu-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .menu-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .menu-summary-jump {
+    position: sticky;
+    top: 88px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 46px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    color: var(--paper);
+    background: var(--graphite);
+    text-decoration: none;
+  }
+  .menu-summary-jump:focus-visible { outline-offset: -4px; outline-color: var(--paper); }
+  .menu-receipt { position: static; }
+  #menu-summary { scroll-margin-top: 140px; }
+  .menu-category summary { min-height: 53px; }
+  .menu-dish input, .menu-category summary { scroll-margin-top: 146px; }
+}
+
+@media (max-height: 700px) {
+  .menu-receipt { position: static; }
+}

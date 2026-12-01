@@ -13,11 +13,11 @@
   <link rel="stylesheet" href="../prototype/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="../prototype/site.css?v=22">
 
-
+  <link rel="stylesheet" href="../prototype/menu-calculator.css?v=1">
 
   <script src="../prototype/site.js?v=11" defer></script>
 
-
+  <script src="../prototype/menu-calculator.js?v=1" defer></script>
 </head>
 <body id="top">
   <div class="site-grain" aria-hidden="true"></div>
@@ -64,7 +64,826 @@
       <a class="primary plain-button" href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B0%20%D0%9B%D0%B5%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%2061%2F1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 10.5-7 10.5S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg> Открыть на карте</a>
     </div>
   </dialog>
-  <main id="main"><section class="page-intro frame section"><div><h1>Кухня и меню</h1><p>Повара работают на площадке. Горячие блюда готовятся к подаче, меню согласовывается под ваше событие.</p></div><img class="page-image" src="../prototype/kitchen.webp" alt="" loading="lazy" decoding="async"></section><section class="frame section prose"><h2>Составим меню под ваш формат</h2><dl class="service-list">
+  <main id="main"><section class="page-intro frame section"><div><h1>Кухня и меню</h1><p>Повара работают на площадке. Горячие блюда готовятся к подаче, меню согласовывается под ваше событие.</p><a class="primary tonal plain-button" href="#menu-calculator">Рассчитать меню</a></div><img class="page-image" src="../prototype/kitchen.webp" alt="" loading="lazy" decoding="async"></section><section class="menu-calculator" id="menu-calculator" aria-labelledby="menu-calculator-title">
+    <div class="frame section">
+      <h2 id="menu-calculator-title">Калькулятор меню</h2>
+      <p class="menu-calculator-intro">Укажите число гостей и количество порций на весь банкет. В расчёте покажем стоимость с обслуживанием и сколько еды и напитков получится на человека.</p>
+      <noscript><p>Для расчёта меню включите JavaScript в браузере.</p></noscript>
+      <form class="menu-builder" data-menu-calculator data-service="15" data-sample-guests="60" autocomplete="off" hidden>
+        <div class="menu-toolbar">
+          <div class="menu-guest-field">
+            <label for="menu-guests">Количество гостей</label>
+            <input id="menu-guests" name="guests" type="number" inputmode="numeric" min="1" max="150" step="1" value="60" required aria-describedby="menu-guests-error">
+            <p class="menu-input-error" id="menu-guests-error" hidden>Укажите целое число от 1 до 150.</p>
+          </div>
+          <div class="menu-presets">
+            <button type="button" class="primary plain-button" data-menu-sample>Загрузить пример на 60 гостей</button>
+            <button type="button" class="menu-clear" data-menu-clear disabled>Очистить блюда</button>
+          </div>
+        </div>
+        <div class="menu-layout">
+          <a class="menu-summary-jump" href="#menu-summary"><span>К расчёту</span><strong aria-hidden="true" data-menu-result="quick">0 ₽</strong></a>
+          <div class="menu-catalog" aria-label="Блюда и напитки">
+            <details class="menu-category" open>
+              <summary><span>Холодные закуски</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-12">Ассорти мясное (буженина, язык говяжий отварной, ростбиф, куриный рулет)</label>
+      <p class="menu-dish-meta" id="menu-item-12-meta">310 г · 1 520 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-12-error" hidden></p>
+    </div>
+    <input id="menu-item-12" name="menu-item-12" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-12-meta menu-item-12-error" data-menu-quantity data-price="152000" data-size="310" data-unit="г" data-sample="12">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-13">Антипасти (Пармская ветчина, говядина копченая, рулетики из ветчины, колбаса с/к, маслины)</label>
+      <p class="menu-dish-meta" id="menu-item-13-meta">240 г · 1 780 ₽ за порцию · от 4 порций</p>
+      <p class="menu-input-error" id="menu-item-13-error" hidden></p>
+    </div>
+    <input id="menu-item-13" name="menu-item-13" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-13-meta menu-item-13-error" data-menu-quantity data-price="178000" data-size="240" data-unit="г" data-sample="0" data-minimum="4">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-14">Ассорти рыбное (Лосось, масляная рыба, форель х/к, икра летучей рыбы, маслины, лимон)</label>
+      <p class="menu-dish-meta" id="menu-item-14-meta">250 г · 1 800 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-14-error" hidden></p>
+    </div>
+    <input id="menu-item-14" name="menu-item-14" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-14-meta menu-item-14-error" data-menu-quantity data-price="180000" data-size="250" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-15">Блинные рулетики с лососем и огурцом</label>
+      <p class="menu-dish-meta" id="menu-item-15-meta">220 г · 840 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-15-error" hidden></p>
+    </div>
+    <input id="menu-item-15" name="menu-item-15" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-15-meta menu-item-15-error" data-menu-quantity data-price="84000" data-size="220" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-16">Сельдь с картофелем и маринованным луком</label>
+      <p class="menu-dish-meta" id="menu-item-16-meta">250 г · 650 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-16-error" hidden></p>
+    </div>
+    <input id="menu-item-16" name="menu-item-16" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-16-meta menu-item-16-error" data-menu-quantity data-price="65000" data-size="250" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-17">Ассорти фруктовое (сезонные)</label>
+      <p class="menu-dish-meta" id="menu-item-17-meta">600 г · 920 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-17-error" hidden></p>
+    </div>
+    <input id="menu-item-17" name="menu-item-17" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-17-meta menu-item-17-error" data-menu-quantity data-price="92000" data-size="600" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-18">Ассорти овощное (огурец, томат, перец болгарский, редис, капустный салат)</label>
+      <p class="menu-dish-meta" id="menu-item-18-meta">350 г · 650 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-18-error" hidden></p>
+    </div>
+    <input id="menu-item-18" name="menu-item-18" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-18-meta menu-item-18-error" data-menu-quantity data-price="65000" data-size="350" data-unit="г" data-sample="6">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-19">Домашние маринады (патиссоны маринованные, капуста квашеная, морковь пряная, корнишоны, черри, маринованный чеснок)</label>
+      <p class="menu-dish-meta" id="menu-item-19-meta">350 г · 750 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-19-error" hidden></p>
+    </div>
+    <input id="menu-item-19" name="menu-item-19" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-19-meta menu-item-19-error" data-menu-quantity data-price="75000" data-size="350" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-20">«Грибное лукошко» (маслята, опята, грузди с запеченным картофелем и маринованным луком)</label>
+      <p class="menu-dish-meta" id="menu-item-20-meta">300 г · 750 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-20-error" hidden></p>
+    </div>
+    <input id="menu-item-20" name="menu-item-20" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-20-meta menu-item-20-error" data-menu-quantity data-price="75000" data-size="300" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-21">Сырная тарелка (Пармезан, Адыгейский, Дор блю, Филадельфия) с грушей, виноградом, медом</label>
+      <p class="menu-dish-meta" id="menu-item-21-meta">460 г · 1 650 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-21-error" hidden></p>
+    </div>
+    <input id="menu-item-21" name="menu-item-21" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-21-meta menu-item-21-error" data-menu-quantity data-price="165000" data-size="460" data-unit="г" data-sample="12">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-22">Баклажанные рулетики с сыром, чесноком и орехом</label>
+      <p class="menu-dish-meta" id="menu-item-22-meta">210 г · 780 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-22-error" hidden></p>
+    </div>
+    <input id="menu-item-22" name="menu-item-22" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-22-meta menu-item-22-error" data-menu-quantity data-price="78000" data-size="210" data-unit="г" data-sample="6">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-23">Тарталетка с лососевой икрой</label>
+      <p class="menu-dish-meta" id="menu-item-23-meta">30 г · 300 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-23-error" hidden></p>
+    </div>
+    <input id="menu-item-23" name="menu-item-23" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-23-meta menu-item-23-error" data-menu-quantity data-price="30000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-24">Тарталетка с икрой летучей рыбы (черная, красная)</label>
+      <p class="menu-dish-meta" id="menu-item-24-meta">30 г · 300 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-24-error" hidden></p>
+    </div>
+    <input id="menu-item-24" name="menu-item-24" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-24-meta menu-item-24-error" data-menu-quantity data-price="30000" data-size="30" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Салаты</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-27">Цезарь с цыпленком</label>
+      <p class="menu-dish-meta" id="menu-item-27-meta">200 г · 570 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-27-error" hidden></p>
+    </div>
+    <input id="menu-item-27" name="menu-item-27" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-27-meta menu-item-27-error" data-menu-quantity data-price="57000" data-size="200" data-unit="г" data-sample="30">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-28">Цезарь с креветками</label>
+      <p class="menu-dish-meta" id="menu-item-28-meta">190 г · 730 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-28-error" hidden></p>
+    </div>
+    <input id="menu-item-28" name="menu-item-28" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-28-meta menu-item-28-error" data-menu-quantity data-price="73000" data-size="190" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-29">Греческий салат</label>
+      <p class="menu-dish-meta" id="menu-item-29-meta">220 г · 520 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-29-error" hidden></p>
+    </div>
+    <input id="menu-item-29" name="menu-item-29" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-29-meta menu-item-29-error" data-menu-quantity data-price="52000" data-size="220" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-30">Оливье с говяжьим языком</label>
+      <p class="menu-dish-meta" id="menu-item-30-meta">200 г · 480 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-30-error" hidden></p>
+    </div>
+    <input id="menu-item-30" name="menu-item-30" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-30-meta menu-item-30-error" data-menu-quantity data-price="48000" data-size="200" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-31">Оливье с подкопченным лососем</label>
+      <p class="menu-dish-meta" id="menu-item-31-meta">200 г · 540 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-31-error" hidden></p>
+    </div>
+    <input id="menu-item-31" name="menu-item-31" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-31-meta menu-item-31-error" data-menu-quantity data-price="54000" data-size="200" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-32">Салат с ростбифом и соусом Сладкий чили</label>
+      <p class="menu-dish-meta" id="menu-item-32-meta">185 г · 670 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-32-error" hidden></p>
+    </div>
+    <input id="menu-item-32" name="menu-item-32" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-32-meta menu-item-32-error" data-menu-quantity data-price="67000" data-size="185" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-33">Салат с ростбифом и карамелизированной грушей и сыром дор-блю</label>
+      <p class="menu-dish-meta" id="menu-item-33-meta">150 г · 670 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-33-error" hidden></p>
+    </div>
+    <input id="menu-item-33" name="menu-item-33" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-33-meta menu-item-33-error" data-menu-quantity data-price="67000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-34">Салат с томленой телятиной, грибами, ароматным маслом и квашеной капустой</label>
+      <p class="menu-dish-meta" id="menu-item-34-meta">180 г · 460 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-34-error" hidden></p>
+    </div>
+    <input id="menu-item-34" name="menu-item-34" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-34-meta menu-item-34-error" data-menu-quantity data-price="46000" data-size="180" data-unit="г" data-sample="30">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-35">Салат с печеным перцем, цыпленком и кедровыми орешками</label>
+      <p class="menu-dish-meta" id="menu-item-35-meta">180 г · 750 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-35-error" hidden></p>
+    </div>
+    <input id="menu-item-35" name="menu-item-35" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-35-meta menu-item-35-error" data-menu-quantity data-price="75000" data-size="180" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-36">Салат с норвежским лососем и цитрусовой заправкой</label>
+      <p class="menu-dish-meta" id="menu-item-36-meta">170 г · 680 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-36-error" hidden></p>
+    </div>
+    <input id="menu-item-36" name="menu-item-36" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-36-meta menu-item-36-error" data-menu-quantity data-price="68000" data-size="170" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-37">Салат азиатский с лососем</label>
+      <p class="menu-dish-meta" id="menu-item-37-meta">180 г · 550 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-37-error" hidden></p>
+    </div>
+    <input id="menu-item-37" name="menu-item-37" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-37-meta menu-item-37-error" data-menu-quantity data-price="55000" data-size="180" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-38">Салат с телятиной и фасолью</label>
+      <p class="menu-dish-meta" id="menu-item-38-meta">200 г · 480 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-38-error" hidden></p>
+    </div>
+    <input id="menu-item-38" name="menu-item-38" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-38-meta menu-item-38-error" data-menu-quantity data-price="48000" data-size="200" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-39">Салат с индейкой, виноградом и фисташками</label>
+      <p class="menu-dish-meta" id="menu-item-39-meta">180 г · 660 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-39-error" hidden></p>
+    </div>
+    <input id="menu-item-39" name="menu-item-39" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-39-meta menu-item-39-error" data-menu-quantity data-price="66000" data-size="180" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Горячие закуски</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-42">Пиде — турецкая пицца с фаршем и болгарским перцем / с сыром и грушей</label>
+      <p class="menu-dish-meta" id="menu-item-42-meta">420 г · 820 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-42-error" hidden></p>
+    </div>
+    <input id="menu-item-42" name="menu-item-42" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-42-meta menu-item-42-error" data-menu-quantity data-price="82000" data-size="420" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-43">Шашлычок из свиной шеи в кисло-сладком соусе</label>
+      <p class="menu-dish-meta" id="menu-item-43-meta">110 г · 420 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-43-error" hidden></p>
+    </div>
+    <input id="menu-item-43" name="menu-item-43" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-43-meta menu-item-43-error" data-menu-quantity data-price="42000" data-size="110" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-44">Шашлычок из цыпленка в соусе терияки</label>
+      <p class="menu-dish-meta" id="menu-item-44-meta">110 г · 380 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-44-error" hidden></p>
+    </div>
+    <input id="menu-item-44" name="menu-item-44" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-44-meta menu-item-44-error" data-menu-quantity data-price="38000" data-size="110" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-45">Шашлычок из цыпленка в травах прованса</label>
+      <p class="menu-dish-meta" id="menu-item-45-meta">110 г · 380 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-45-error" hidden></p>
+    </div>
+    <input id="menu-item-45" name="menu-item-45" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-45-meta menu-item-45-error" data-menu-quantity data-price="38000" data-size="110" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-46">Посинушки мясные с горчичным соусом 6 шт</label>
+      <p class="menu-dish-meta" id="menu-item-46-meta">200 г · 420 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-46-error" hidden></p>
+    </div>
+    <input id="menu-item-46" name="menu-item-46" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-46-meta menu-item-46-error" data-menu-quantity data-price="42000" data-size="200" data-unit="г" data-sample="15">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-47">Жульен с курицей и грибами</label>
+      <p class="menu-dish-meta" id="menu-item-47-meta">120 г · 350 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-47-error" hidden></p>
+    </div>
+    <input id="menu-item-47" name="menu-item-47" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-47-meta menu-item-47-error" data-menu-quantity data-price="35000" data-size="120" data-unit="г" data-sample="30">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-48">Шашлычок из лосося и креветок с ореховым соусом</label>
+      <p class="menu-dish-meta" id="menu-item-48-meta">110 г · 610 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-48-error" hidden></p>
+    </div>
+    <input id="menu-item-48" name="menu-item-48" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-48-meta menu-item-48-error" data-menu-quantity data-price="61000" data-size="110" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Горячие блюда</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-51">Гриль ассорти (свиной шашлык, куриный шашлык; куриные, говяжьи колбаски, овощи гриль, маринованный лук, корейская морковь, лаваш, соус)</label>
+      <p class="menu-dish-meta" id="menu-item-51-meta">1000 г · 3 700 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-51-error" hidden></p>
+    </div>
+    <input id="menu-item-51" name="menu-item-51" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-51-meta menu-item-51-error" data-menu-quantity data-price="370000" data-size="1000" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-52">Филе судака с соусом на основе белого вина</label>
+      <p class="menu-dish-meta" id="menu-item-52-meta">150 г · 900 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-52-error" hidden></p>
+    </div>
+    <input id="menu-item-52" name="menu-item-52" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-52-meta menu-item-52-error" data-menu-quantity data-price="90000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-53">Филе судака с песто из петрушки</label>
+      <p class="menu-dish-meta" id="menu-item-53-meta">150 г · 900 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-53-error" hidden></p>
+    </div>
+    <input id="menu-item-53" name="menu-item-53" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-53-meta menu-item-53-error" data-menu-quantity data-price="90000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-54">Филе судака в соусе дижон</label>
+      <p class="menu-dish-meta" id="menu-item-54-meta">150 г · 900 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-54-error" hidden></p>
+    </div>
+    <input id="menu-item-54" name="menu-item-54" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-54-meta menu-item-54-error" data-menu-quantity data-price="90000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-55">Стейк из лосося</label>
+      <p class="menu-dish-meta" id="menu-item-55-meta">150 г · 1 200 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-55-error" hidden></p>
+    </div>
+    <input id="menu-item-55" name="menu-item-55" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-55-meta menu-item-55-error" data-menu-quantity data-price="120000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-56">Медальоны из свинины в беконе с соусом демиглас</label>
+      <p class="menu-dish-meta" id="menu-item-56-meta">150 г · 750 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-56-error" hidden></p>
+    </div>
+    <input id="menu-item-56" name="menu-item-56" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-56-meta menu-item-56-error" data-menu-quantity data-price="75000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-57">Томленый стейк из свиной шеи</label>
+      <p class="menu-dish-meta" id="menu-item-57-meta">150 г · 820 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-57-error" hidden></p>
+    </div>
+    <input id="menu-item-57" name="menu-item-57" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-57-meta menu-item-57-error" data-menu-quantity data-price="82000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-58">Свинной стейк на кости с маринованным луком</label>
+      <p class="menu-dish-meta" id="menu-item-58-meta">200 г · 820 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-58-error" hidden></p>
+    </div>
+    <input id="menu-item-58" name="menu-item-58" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-58-meta menu-item-58-error" data-menu-quantity data-price="82000" data-size="200" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-59">Филе куриное на гриле с соусом из итальянских томатов и базилика</label>
+      <p class="menu-dish-meta" id="menu-item-59-meta">180 г · 720 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-59-error" hidden></p>
+    </div>
+    <input id="menu-item-59" name="menu-item-59" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-59-meta menu-item-59-error" data-menu-quantity data-price="72000" data-size="180" data-unit="г" data-sample="60">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-60">Рулет куриный со шпинатом и сливочным соусом</label>
+      <p class="menu-dish-meta" id="menu-item-60-meta">150 г · 720 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-60-error" hidden></p>
+    </div>
+    <input id="menu-item-60" name="menu-item-60" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-60-meta menu-item-60-error" data-menu-quantity data-price="72000" data-size="150" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Гарниры</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-63">Картофель запеченный с розмарином</label>
+      <p class="menu-dish-meta" id="menu-item-63-meta">100 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-63-error" hidden></p>
+    </div>
+    <input id="menu-item-63" name="menu-item-63" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-63-meta menu-item-63-error" data-menu-quantity data-price="18000" data-size="100" data-unit="г" data-sample="60">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-64">Рис жасмин</label>
+      <p class="menu-dish-meta" id="menu-item-64-meta">100 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-64-error" hidden></p>
+    </div>
+    <input id="menu-item-64" name="menu-item-64" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-64-meta menu-item-64-error" data-menu-quantity data-price="18000" data-size="100" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-65">Свежие овощи с базиликовой заправкой</label>
+      <p class="menu-dish-meta" id="menu-item-65-meta">100 г · 230 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-65-error" hidden></p>
+    </div>
+    <input id="menu-item-65" name="menu-item-65" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-65-meta menu-item-65-error" data-menu-quantity data-price="23000" data-size="100" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-66">Овощи гриль</label>
+      <p class="menu-dish-meta" id="menu-item-66-meta">100 г · 250 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-66-error" hidden></p>
+    </div>
+    <input id="menu-item-66" name="menu-item-66" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-66-meta menu-item-66-error" data-menu-quantity data-price="25000" data-size="100" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Хлеб</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-69">Хлебная корзинка</label>
+      <p class="menu-dish-meta" id="menu-item-69-meta">300 г · 400 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-69-error" hidden></p>
+    </div>
+    <input id="menu-item-69" name="menu-item-69" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-69-meta menu-item-69-error" data-menu-quantity data-price="40000" data-size="300" data-unit="г" data-sample="6">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Напитки</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-72">Морс</label>
+      <p class="menu-dish-meta" id="menu-item-72-meta">1000 мл · 400 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-72-error" hidden></p>
+    </div>
+    <input id="menu-item-72" name="menu-item-72" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-72-meta menu-item-72-error" data-menu-quantity data-price="40000" data-size="1000" data-unit="мл" data-sample="30">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-73">Сок</label>
+      <p class="menu-dish-meta" id="menu-item-73-meta">1000 мл · 400 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-73-error" hidden></p>
+    </div>
+    <input id="menu-item-73" name="menu-item-73" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-73-meta menu-item-73-error" data-menu-quantity data-price="40000" data-size="1000" data-unit="мл" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-74">Домашний лимонад</label>
+      <p class="menu-dish-meta" id="menu-item-74-meta">1000 мл · 400 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-74-error" hidden></p>
+    </div>
+    <input id="menu-item-74" name="menu-item-74" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-74-meta menu-item-74-error" data-menu-quantity data-price="40000" data-size="1000" data-unit="мл" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-75">Вода газ/не газ</label>
+      <p class="menu-dish-meta" id="menu-item-75-meta">500 мл · 170 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-75-error" hidden></p>
+    </div>
+    <input id="menu-item-75" name="menu-item-75" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-75-meta menu-item-75-error" data-menu-quantity data-price="17000" data-size="500" data-unit="мл" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-76">Кола/Фанта/Спрайт</label>
+      <p class="menu-dish-meta" id="menu-item-76-meta">1000 мл · 300 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-76-error" hidden></p>
+    </div>
+    <input id="menu-item-76" name="menu-item-76" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-76-meta menu-item-76-error" data-menu-quantity data-price="30000" data-size="1000" data-unit="мл" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-77">Чай пакетированный (шт.)</label>
+      <p class="menu-dish-meta" id="menu-item-77-meta">1 шт. · 90 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-77-error" hidden></p>
+    </div>
+    <input id="menu-item-77" name="menu-item-77" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-77-meta menu-item-77-error" data-menu-quantity data-price="9000" data-size="1" data-unit="шт." data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-78">Кофе черный</label>
+      <p class="menu-dish-meta" id="menu-item-78-meta">180 мл · 140 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-78-error" hidden></p>
+    </div>
+    <input id="menu-item-78" name="menu-item-78" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-78-meta menu-item-78-error" data-menu-quantity data-price="14000" data-size="180" data-unit="мл" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Фуршет</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-81">Брускетта с лососем и творожным сыром</label>
+      <p class="menu-dish-meta" id="menu-item-81-meta">55 г · 380 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-81-error" hidden></p>
+    </div>
+    <input id="menu-item-81" name="menu-item-81" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-81-meta menu-item-81-error" data-menu-quantity data-price="38000" data-size="55" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-82">Брускетта с телятиной и вялеными томатами</label>
+      <p class="menu-dish-meta" id="menu-item-82-meta">65 г · 380 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-82-error" hidden></p>
+    </div>
+    <input id="menu-item-82" name="menu-item-82" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-82-meta menu-item-82-error" data-menu-quantity data-price="38000" data-size="65" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-83">Брускетта с Моцареллой и томатами</label>
+      <p class="menu-dish-meta" id="menu-item-83-meta">70 г · 300 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-83-error" hidden></p>
+    </div>
+    <input id="menu-item-83" name="menu-item-83" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-83-meta menu-item-83-error" data-menu-quantity data-price="30000" data-size="70" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-84">Канапе с ростбифом и маринованным огурцом</label>
+      <p class="menu-dish-meta" id="menu-item-84-meta">40 г · 270 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-84-error" hidden></p>
+    </div>
+    <input id="menu-item-84" name="menu-item-84" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-84-meta menu-item-84-error" data-menu-quantity data-price="27000" data-size="40" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-85">Канапе с языком и хреном</label>
+      <p class="menu-dish-meta" id="menu-item-85-meta">40 г · 270 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-85-error" hidden></p>
+    </div>
+    <input id="menu-item-85" name="menu-item-85" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-85-meta menu-item-85-error" data-menu-quantity data-price="27000" data-size="40" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-86">Мини Моцарелла с помидором черри и соусом песто</label>
+      <p class="menu-dish-meta" id="menu-item-86-meta">25 г · 220 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-86-error" hidden></p>
+    </div>
+    <input id="menu-item-86" name="menu-item-86" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-86-meta menu-item-86-error" data-menu-quantity data-price="22000" data-size="25" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-87">Канапе из сыра с маслиной</label>
+      <p class="menu-dish-meta" id="menu-item-87-meta">30 г · 220 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-87-error" hidden></p>
+    </div>
+    <input id="menu-item-87" name="menu-item-87" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-87-meta menu-item-87-error" data-menu-quantity data-price="22000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-88">Сырный шарик в икре летучей рыбы</label>
+      <p class="menu-dish-meta" id="menu-item-88-meta">15 г · 120 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-88-error" hidden></p>
+    </div>
+    <input id="menu-item-88" name="menu-item-88" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-88-meta menu-item-88-error" data-menu-quantity data-price="12000" data-size="15" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-89">Сырный шарик с орешками</label>
+      <p class="menu-dish-meta" id="menu-item-89-meta">15 г · 120 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-89-error" hidden></p>
+    </div>
+    <input id="menu-item-89" name="menu-item-89" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-89-meta menu-item-89-error" data-menu-quantity data-price="12000" data-size="15" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-90">Сельдь с картофелем на бородинском хлебе</label>
+      <p class="menu-dish-meta" id="menu-item-90-meta">45 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-90-error" hidden></p>
+    </div>
+    <input id="menu-item-90" name="menu-item-90" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-90-meta menu-item-90-error" data-menu-quantity data-price="18000" data-size="45" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-91">Греческий салат на шпажке</label>
+      <p class="menu-dish-meta" id="menu-item-91-meta">40 г · 210 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-91-error" hidden></p>
+    </div>
+    <input id="menu-item-91" name="menu-item-91" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-91-meta menu-item-91-error" data-menu-quantity data-price="21000" data-size="40" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-92">Микс салата и гриссини с соусом Цезарь</label>
+      <p class="menu-dish-meta" id="menu-item-92-meta">45 г · 280 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-92-error" hidden></p>
+    </div>
+    <input id="menu-item-92" name="menu-item-92" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-92-meta menu-item-92-error" data-menu-quantity data-price="28000" data-size="45" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-93">Сыр фета с маслинами и оливками в шоте</label>
+      <p class="menu-dish-meta" id="menu-item-93-meta">25 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-93-error" hidden></p>
+    </div>
+    <input id="menu-item-93" name="menu-item-93" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-93-meta menu-item-93-error" data-menu-quantity data-price="26000" data-size="25" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-94">Рулетик из ветчины с сыром</label>
+      <p class="menu-dish-meta" id="menu-item-94-meta">30 г · 120 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-94-error" hidden></p>
+    </div>
+    <input id="menu-item-94" name="menu-item-94" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-94-meta menu-item-94-error" data-menu-quantity data-price="12000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-95">Жареная Моцарелла с ягодным соусом</label>
+      <p class="menu-dish-meta" id="menu-item-95-meta">40 г · 250 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-95-error" hidden></p>
+    </div>
+    <input id="menu-item-95" name="menu-item-95" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-95-meta menu-item-95-error" data-menu-quantity data-price="25000" data-size="40" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-96">Креветки с томатной сальсой в шоте</label>
+      <p class="menu-dish-meta" id="menu-item-96-meta">40 г · 250 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-96-error" hidden></p>
+    </div>
+    <input id="menu-item-96" name="menu-item-96" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-96-meta menu-item-96-error" data-menu-quantity data-price="25000" data-size="40" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-97">Мини шашлычок из курицы в соусе терияки</label>
+      <p class="menu-dish-meta" id="menu-item-97-meta">60 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-97-error" hidden></p>
+    </div>
+    <input id="menu-item-97" name="menu-item-97" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-97-meta menu-item-97-error" data-menu-quantity data-price="26000" data-size="60" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-98">Мини шашлычок из свиной шеи в кисло-сладком соусе</label>
+      <p class="menu-dish-meta" id="menu-item-98-meta">60 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-98-error" hidden></p>
+    </div>
+    <input id="menu-item-98" name="menu-item-98" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-98-meta menu-item-98-error" data-menu-quantity data-price="26000" data-size="60" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-99">Мини шашлычок из цыпленка в травах прованса</label>
+      <p class="menu-dish-meta" id="menu-item-99-meta">60 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-99-error" hidden></p>
+    </div>
+    <input id="menu-item-99" name="menu-item-99" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-99-meta menu-item-99-error" data-menu-quantity data-price="26000" data-size="60" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-100">Мини бургер с куриной котлеткой</label>
+      <p class="menu-dish-meta" id="menu-item-100-meta">135 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-100-error" hidden></p>
+    </div>
+    <input id="menu-item-100" name="menu-item-100" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-100-meta menu-item-100-error" data-menu-quantity data-price="26000" data-size="135" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-101">Мини бургер с говяжьей котлеткой</label>
+      <p class="menu-dish-meta" id="menu-item-101-meta">135 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-101-error" hidden></p>
+    </div>
+    <input id="menu-item-101" name="menu-item-101" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-101-meta menu-item-101-error" data-menu-quantity data-price="26000" data-size="135" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-102">Пирожок слоеный с курицей и сыром</label>
+      <p class="menu-dish-meta" id="menu-item-102-meta">30 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-102-error" hidden></p>
+    </div>
+    <input id="menu-item-102" name="menu-item-102" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-102-meta menu-item-102-error" data-menu-quantity data-price="18000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-103">Пирожок слоеный с капустой</label>
+      <p class="menu-dish-meta" id="menu-item-103-meta">30 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-103-error" hidden></p>
+    </div>
+    <input id="menu-item-103" name="menu-item-103" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-103-meta menu-item-103-error" data-menu-quantity data-price="18000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-104">Тарталетка с салатом из курицы с мандарином</label>
+      <p class="menu-dish-meta" id="menu-item-104-meta">70 г · 250 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-104-error" hidden></p>
+    </div>
+    <input id="menu-item-104" name="menu-item-104" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-104-meta menu-item-104-error" data-menu-quantity data-price="25000" data-size="70" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-105">Тарталетка с салатом оливье с лососем</label>
+      <p class="menu-dish-meta" id="menu-item-105-meta">70 г · 280 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-105-error" hidden></p>
+    </div>
+    <input id="menu-item-105" name="menu-item-105" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-105-meta menu-item-105-error" data-menu-quantity data-price="28000" data-size="70" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-106">Тарталетка с салатом из телятины и фасолью</label>
+      <p class="menu-dish-meta" id="menu-item-106-meta">70 г · 270 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-106-error" hidden></p>
+    </div>
+    <input id="menu-item-106" name="menu-item-106" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-106-meta menu-item-106-error" data-menu-quantity data-price="27000" data-size="70" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-107">Пирожок слоеный с картофелем и грибами</label>
+      <p class="menu-dish-meta" id="menu-item-107-meta">30 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-107-error" hidden></p>
+    </div>
+    <input id="menu-item-107" name="menu-item-107" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-107-meta menu-item-107-error" data-menu-quantity data-price="18000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-108">Тигровая креветка жаренная в беконе</label>
+      <p class="menu-dish-meta" id="menu-item-108-meta">30 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-108-error" hidden></p>
+    </div>
+    <input id="menu-item-108" name="menu-item-108" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-108-meta menu-item-108-error" data-menu-quantity data-price="26000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-109">Фруктовая шпажка</label>
+      <p class="menu-dish-meta" id="menu-item-109-meta">50 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-109-error" hidden></p>
+    </div>
+    <input id="menu-item-109" name="menu-item-109" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-109-meta menu-item-109-error" data-menu-quantity data-price="18000" data-size="50" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+          </div>
+          <section class="menu-receipt" id="menu-summary" aria-labelledby="menu-summary-title">
+            <h3 id="menu-summary-title">Ваш расчёт</h3>
+            <p class="menu-total" data-menu-result="total">0 ₽</p>
+            <p class="menu-receipt-note">Предварительная стоимость по меню</p>
+            <dl class="menu-receipt-lines">
+              <div><dt>Блюда и напитки</dt><dd data-menu-result="subtotal">0 ₽</dd></div>
+              <div><dt>Обслуживание · 15%</dt><dd data-menu-result="service">0 ₽</dd></div>
+              <div><dt>Стоимость на гостя</dt><dd data-menu-result="perGuest">0 ₽</dd></div>
+              <div><dt>Еда на гостя</dt><dd data-menu-result="food">0 г</dd></div>
+              <div><dt>Напитки на гостя</dt><dd data-menu-result="drinks">0 л</dd></div>
+            </dl>
+            <p class="menu-receipt-note" data-menu-hint>Добавьте блюда или загрузите пример.</p>
+            <button type="submit" class="primary plain-button" data-menu-download disabled>Скачать расчёт</button>
+          </section>
+        </div>
+        <p class="menu-sr-only" role="status" data-menu-status></p>
+      </form>
+    </div>
+  </section><section class="frame section prose"><h2>Составим меню под ваш формат</h2><dl class="service-list">
     <div><dt>Банкет</dt><dd>Обсудим подачу, состав меню и порядок смены блюд.</dd></div>
     <div><dt>Фуршет</dt><dd>Подберём формат подачи для встречи гостей или перерыва между выступлениями.</dd></div>
     <div><dt>Пожелания гостей</dt><dd>Особые требования к блюдам можно указать при обсуждении меню.</dd></div></dl>

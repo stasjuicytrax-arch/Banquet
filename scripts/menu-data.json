@@ -1,0 +1,130 @@
+{
+  "sampleGuests": 60,
+  "servicePercent": 15,
+  "categories": [
+    {
+      "name": "Холодные закуски",
+      "items": [
+        {"id": 12, "name": "Ассорти мясное (буженина, язык говяжий отварной, ростбиф, куриный рулет)", "size": 310, "unit": "г", "price": 1520, "sampleQuantity": 12},
+        {"id": 13, "name": "Антипасти (Пармская ветчина, говядина копченая, рулетики из ветчины, колбаса с/к, маслины)", "size": 240, "unit": "г", "price": 1780, "sampleQuantity": 0, "minimum": 4},
+        {"id": 14, "name": "Ассорти рыбное (Лосось, масляная рыба, форель х/к, икра летучей рыбы, маслины, лимон)", "size": 250, "unit": "г", "price": 1800, "sampleQuantity": 0},
+        {"id": 15, "name": "Блинные рулетики с лососем и огурцом", "size": 220, "unit": "г", "price": 840, "sampleQuantity": 0},
+        {"id": 16, "name": "Сельдь с картофелем и маринованным луком", "size": 250, "unit": "г", "price": 650, "sampleQuantity": 0},
+        {"id": 17, "name": "Ассорти фруктовое (сезонные)", "size": 600, "unit": "г", "price": 920, "sampleQuantity": 0},
+        {"id": 18, "name": "Ассорти овощное (огурец, томат, перец болгарский, редис, капустный салат)", "size": 350, "unit": "г", "price": 650, "sampleQuantity": 6},
+        {"id": 19, "name": "Домашние маринады (патиссоны маринованные, капуста квашеная, морковь пряная, корнишоны, черри, маринованный чеснок)", "size": 350, "unit": "г", "price": 750, "sampleQuantity": 0},
+        {"id": 20, "name": "«Грибное лукошко» (маслята, опята, грузди с запеченным картофелем и маринованным луком)", "size": 300, "unit": "г", "price": 750, "sampleQuantity": 0},
+        {"id": 21, "name": "Сырная тарелка (Пармезан, Адыгейский, Дор блю, Филадельфия) с грушей, виноградом, медом", "size": 460, "unit": "г", "price": 1650, "sampleQuantity": 12},
+        {"id": 22, "name": "Баклажанные рулетики с сыром, чесноком и орехом", "size": 210, "unit": "г", "price": 780, "sampleQuantity": 6},
+        {"id": 23, "name": "Тарталетка с лососевой икрой", "size": 30, "unit": "г", "price": 300, "sampleQuantity": 0},
+        {"id": 24, "name": "Тарталетка с икрой летучей рыбы (черная, красная)", "size": 30, "unit": "г", "price": 300, "sampleQuantity": 0}
+      ]
+    },
+    {
+      "name": "Салаты",
+      "items": [
+        {"id": 27, "name": "Цезарь с цыпленком", "size": 200, "unit": "г", "price": 570, "sampleQuantity": 30},
+        {"id": 28, "name": "Цезарь с креветками", "size": 190, "unit": "г", "price": 730, "sampleQuantity": 0},
+        {"id": 29, "name": "Греческий салат", "size": 220, "unit": "г", "price": 520, "sampleQuantity": 0},
+        {"id": 30, "name": "Оливье с говяжьим языком", "size": 200, "unit": "г", "price": 480, "sampleQuantity": 0},
+        {"id": 31, "name": "Оливье с подкопченным лососем", "size": 200, "unit": "г", "price": 540, "sampleQuantity": 0},
+        {"id": 32, "name": "Салат с ростбифом и соусом Сладкий чили", "size": 185, "unit": "г", "price": 670, "sampleQuantity": 0},
+        {"id": 33, "name": "Салат с ростбифом и карамелизированной грушей и сыром дор-блю", "size": 150, "unit": "г", "price": 670, "sampleQuantity": 0},
+        {"id": 34, "name": "Салат с томленой телятиной, грибами, ароматным маслом и квашеной капустой", "size": 180, "unit": "г", "price": 460, "sampleQuantity": 30},
+        {"id": 35, "name": "Салат с печеным перцем, цыпленком и кедровыми орешками", "size": 180, "unit": "г", "price": 750, "sampleQuantity": 0},
+        {"id": 36, "name": "Салат с норвежским лососем и цитрусовой заправкой", "size": 170, "unit": "г", "price": 680, "sampleQuantity": 0},
+        {"id": 37, "name": "Салат азиатский с лососем", "size": 180, "unit": "г", "price": 550, "sampleQuantity": 0},
+        {"id": 38, "name": "Салат с телятиной и фасолью", "size": 200, "unit": "г", "price": 480, "sampleQuantity": 0},
+        {"id": 39, "name": "Салат с индейкой, виноградом и фисташками", "size": 180, "unit": "г", "price": 660, "sampleQuantity": 0}
+      ]
+    },
+    {
+      "name": "Горячие закуски",
+      "items": [
+        {"id": 42, "name": "Пиде — турецкая пицца с фаршем и болгарским перцем / с сыром и грушей", "size": 420, "unit": "г", "price": 820, "sampleQuantity": 0},
+        {"id": 43, "name": "Шашлычок из свиной шеи в кисло-сладком соусе", "size": 110, "unit": "г", "price": 420, "sampleQuantity": 0},
+        {"id": 44, "name": "Шашлычок из цыпленка в соусе терияки", "size": 110, "unit": "г", "price": 380, "sampleQuantity": 0},
+        {"id": 45, "name": "Шашлычок из цыпленка в травах прованса", "size": 110, "unit": "г", "price": 380, "sampleQuantity": 0},
+        {"id": 46, "name": "Посинушки мясные с горчичным соусом 6 шт", "size": 200, "unit": "г", "price": 420, "sampleQuantity": 15},
+        {"id": 47, "name": "Жульен с курицей и грибами", "size": 120, "unit": "г", "price": 350, "sampleQuantity": 30},
+        {"id": 48, "name": "Шашлычок из лосося и креветок с ореховым соусом", "size": 110, "unit": "г", "price": 610, "sampleQuantity": 0}
+      ]
+    },
+    {
+      "name": "Горячие блюда",
+      "items": [
+        {"id": 51, "name": "Гриль ассорти (свиной шашлык, куриный шашлык; куриные, говяжьи колбаски, овощи гриль, маринованный лук, корейская морковь, лаваш, соус)", "size": 1000, "unit": "г", "price": 3700, "sampleQuantity": 0},
+        {"id": 52, "name": "Филе судака с соусом на основе белого вина", "size": 150, "unit": "г", "price": 900, "sampleQuantity": 0},
+        {"id": 53, "name": "Филе судака с песто из петрушки", "size": 150, "unit": "г", "price": 900, "sampleQuantity": 0},
+        {"id": 54, "name": "Филе судака в соусе дижон", "size": 150, "unit": "г", "price": 900, "sampleQuantity": 0},
+        {"id": 55, "name": "Стейк из лосося", "size": 150, "unit": "г", "price": 1200, "sampleQuantity": 0},
+        {"id": 56, "name": "Медальоны из свинины в беконе с соусом демиглас", "size": 150, "unit": "г", "price": 750, "sampleQuantity": 0},
+        {"id": 57, "name": "Томленый стейк из свиной шеи", "size": 150, "unit": "г", "price": 820, "sampleQuantity": 0},
+        {"id": 58, "name": "Свинной стейк на кости с маринованным луком", "size": 200, "unit": "г", "price": 820, "sampleQuantity": 0},
+        {"id": 59, "name": "Филе куриное на гриле с соусом из итальянских томатов и базилика", "size": 180, "unit": "г", "price": 720, "sampleQuantity": 60},
+        {"id": 60, "name": "Рулет куриный со шпинатом и сливочным соусом", "size": 150, "unit": "г", "price": 720, "sampleQuantity": 0}
+      ]
+    },
+    {
+      "name": "Гарниры",
+      "items": [
+        {"id": 63, "name": "Картофель запеченный с розмарином", "size": 100, "unit": "г", "price": 180, "sampleQuantity": 60},
+        {"id": 64, "name": "Рис жасмин", "size": 100, "unit": "г", "price": 180, "sampleQuantity": 0},
+        {"id": 65, "name": "Свежие овощи с базиликовой заправкой", "size": 100, "unit": "г", "price": 230, "sampleQuantity": 0},
+        {"id": 66, "name": "Овощи гриль", "size": 100, "unit": "г", "price": 250, "sampleQuantity": 0}
+      ]
+    },
+    {
+      "name": "Хлеб",
+      "items": [
+        {"id": 69, "name": "Хлебная корзинка", "size": 300, "unit": "г", "price": 400, "sampleQuantity": 6}
+      ]
+    },
+    {
+      "name": "Напитки",
+      "items": [
+        {"id": 72, "name": "Морс", "size": 1000, "unit": "мл", "price": 400, "sampleQuantity": 30},
+        {"id": 73, "name": "Сок", "size": 1000, "unit": "мл", "price": 400, "sampleQuantity": 0},
+        {"id": 74, "name": "Домашний лимонад", "size": 1000, "unit": "мл", "price": 400, "sampleQuantity": 0},
+        {"id": 75, "name": "Вода газ/не газ", "size": 500, "unit": "мл", "price": 170, "sampleQuantity": 0},
+        {"id": 76, "name": "Кола/Фанта/Спрайт", "size": 1000, "unit": "мл", "price": 300, "sampleQuantity": 0},
+        {"id": 77, "name": "Чай пакетированный (шт.)", "size": 1, "unit": "шт.", "price": 90, "sampleQuantity": 0},
+        {"id": 78, "name": "Кофе черный", "size": 180, "unit": "мл", "price": 140, "sampleQuantity": 0}
+      ]
+    },
+    {
+      "name": "Фуршет",
+      "items": [
+        {"id": 81, "name": "Брускетта с лососем и творожным сыром", "size": 55, "unit": "г", "price": 380, "sampleQuantity": 0},
+        {"id": 82, "name": "Брускетта с телятиной и вялеными томатами", "size": 65, "unit": "г", "price": 380, "sampleQuantity": 0},
+        {"id": 83, "name": "Брускетта с Моцареллой и томатами", "size": 70, "unit": "г", "price": 300, "sampleQuantity": 0},
+        {"id": 84, "name": "Канапе с ростбифом и маринованным огурцом", "size": 40, "unit": "г", "price": 270, "sampleQuantity": 0},
+        {"id": 85, "name": "Канапе с языком и хреном", "size": 40, "unit": "г", "price": 270, "sampleQuantity": 0},
+        {"id": 86, "name": "Мини Моцарелла с помидором черри и соусом песто", "size": 25, "unit": "г", "price": 220, "sampleQuantity": 0},
+        {"id": 87, "name": "Канапе из сыра с маслиной", "size": 30, "unit": "г", "price": 220, "sampleQuantity": 0},
+        {"id": 88, "name": "Сырный шарик в икре летучей рыбы", "size": 15, "unit": "г", "price": 120, "sampleQuantity": 0},
+        {"id": 89, "name": "Сырный шарик с орешками", "size": 15, "unit": "г", "price": 120, "sampleQuantity": 0},
+        {"id": 90, "name": "Сельдь с картофелем на бородинском хлебе", "size": 45, "unit": "г", "price": 180, "sampleQuantity": 0},
+        {"id": 91, "name": "Греческий салат на шпажке", "size": 40, "unit": "г", "price": 210, "sampleQuantity": 0},
+        {"id": 92, "name": "Микс салата и гриссини с соусом Цезарь", "size": 45, "unit": "г", "price": 280, "sampleQuantity": 0},
+        {"id": 93, "name": "Сыр фета с маслинами и оливками в шоте", "size": 25, "unit": "г", "price": 260, "sampleQuantity": 0},
+        {"id": 94, "name": "Рулетик из ветчины с сыром", "size": 30, "unit": "г", "price": 120, "sampleQuantity": 0},
+        {"id": 95, "name": "Жареная Моцарелла с ягодным соусом", "size": 40, "unit": "г", "price": 250, "sampleQuantity": 0},
+        {"id": 96, "name": "Креветки с томатной сальсой в шоте", "size": 40, "unit": "г", "price": 250, "sampleQuantity": 0},
+        {"id": 97, "name": "Мини шашлычок из курицы в соусе терияки", "size": 60, "unit": "г", "price": 260, "sampleQuantity": 0},
+        {"id": 98, "name": "Мини шашлычок из свиной шеи в кисло-сладком соусе", "size": 60, "unit": "г", "price": 260, "sampleQuantity": 0},
+        {"id": 99, "name": "Мини шашлычок из цыпленка в травах прованса", "size": 60, "unit": "г", "price": 260, "sampleQuantity": 0},
+        {"id": 100, "name": "Мини бургер с куриной котлеткой", "size": 135, "unit": "г", "price": 260, "sampleQuantity": 0},
+        {"id": 101, "name": "Мини бургер с говяжьей котлеткой", "size": 135, "unit": "г", "price": 260, "sampleQuantity": 0},
+        {"id": 102, "name": "Пирожок слоеный с курицей и сыром", "size": 30, "unit": "г", "price": 180, "sampleQuantity": 0},
+        {"id": 103, "name": "Пирожок слоеный с капустой", "size": 30, "unit": "г", "price": 180, "sampleQuantity": 0},
+        {"id": 104, "name": "Тарталетка с салатом из курицы с мандарином", "size": 70, "unit": "г", "price": 250, "sampleQuantity": 0},
+        {"id": 105, "name": "Тарталетка с салатом оливье с лососем", "size": 70, "unit": "г", "price": 280, "sampleQuantity": 0},
+        {"id": 106, "name": "Тарталетка с салатом из телятины и фасолью", "size": 70, "unit": "г", "price": 270, "sampleQuantity": 0},
+        {"id": 107, "name": "Пирожок слоеный с картофелем и грибами", "size": 30, "unit": "г", "price": 180, "sampleQuantity": 0},
+        {"id": 108, "name": "Тигровая креветка жаренная в беконе", "size": 30, "unit": "г", "price": 260, "sampleQuantity": 0},
+        {"id": 109, "name": "Фруктовая шпажка", "size": 50, "unit": "г", "price": 180, "sampleQuantity": 0}
+      ]
+    }
+  ]
+}
