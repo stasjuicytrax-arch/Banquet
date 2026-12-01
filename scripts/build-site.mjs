@@ -187,14 +187,14 @@ function layout({ title, description, base = './', current = '', body, home = fa
   <link rel="stylesheet" href="${base}prototype/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="${base}prototype/site.css?v=22">
   ${home ? '<link rel="stylesheet" href="prototype/hero-bloom.css?v=7">' : ''}
-  ${current === 'gallery' ? `<link rel="stylesheet" href="${base}prototype/gallery-editorial.css?v=1">` : ''}${current === 'menu' ? `<link rel="stylesheet" href="${base}prototype/menu-calculator.css?v=1">` : ''}
+  ${current === 'gallery' ? `<link rel="stylesheet" href="${base}prototype/gallery-editorial.css?v=1">` : ''}${current === 'menu' ? `<link rel="stylesheet" href="${base}prototype/menu-calculator.css?v=2">` : ''}
   ${calculator ? `<link rel="stylesheet" href="${base}prototype/calculator.css?v=7">` : ''}
   <script src="${base}prototype/site.js?v=11" defer></script>
   ${home ? `<script src="${base}prototype/vendor/gsap.min.js" defer></script>
   <script src="${base}prototype/vendor/ScrollTrigger.min.js" defer></script>
   <script type="module" src="${base}prototype/venue-3d.js?v=4"></script>
   <script src="${base}prototype/home-motion.js?v=6" defer></script>` : ''}
-  ${calculator ? `<script src="${base}prototype/calculator.js" defer></script>` : ''}${current === 'menu' ? `<script src="${base}prototype/menu-calculator.js?v=1" defer></script>` : ''}
+  ${calculator ? `<script src="${base}prototype/calculator.js" defer></script>` : ''}${current === 'menu' ? `<script src="${base}prototype/menu-calculator.js?v=2" defer></script>` : ''}
 </head>
 <body id="top"${home ? ' class="home-page"' : ''}>
   <div class="site-grain" aria-hidden="true"></div>

@@ -1,6 +1,14 @@
 {
   "sampleGuests": 60,
   "servicePercent": 15,
+  "tableSeats": 8,
+  "baseTable": [
+    {"id": 12, "label": "Мясное ассорти", "quantity": 1},
+    {"id": 17, "label": "Фруктовое ассорти", "quantity": 1},
+    {"id": 18, "label": "Овощное ассорти", "quantity": 1},
+    {"id": 21, "label": "Сырная тарелка", "quantity": 1},
+    {"id": 22, "label": "Баклажанные рулетики", "quantity": 1}
+  ],
   "categories": [
     {
       "name": "Холодные закуски",

@@ -51,6 +51,42 @@
 .menu-builder button:disabled { opacity: .64; cursor: default; }
 .menu-input-error { margin-top: 5px; color: var(--accent-strong); font-size: .88rem; font-weight: 650; }
 
+.menu-base {
+  display: grid;
+  grid-template-columns: minmax(0, .68fr) minmax(0, 1fr);
+  gap: 20px clamp(26px, 5vw, 72px);
+  padding: clamp(16px, 3.2vw, 42px);
+  margin-bottom: clamp(26px, 4vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--sage-dark);
+  background: var(--paper);
+}
+.menu-base-head > p, .menu-extras-note { margin-top: 5px; color: var(--muted); }
+.menu-base-price strong {
+  display: block;
+  margin-top: 12px;
+  color: var(--sage-dark);
+  font: 650 clamp(1.75rem, 3.8vw, 3.1rem) / 1.1 var(--display-face);
+  font-variant-numeric: tabular-nums;
+}
+.menu-base-dishes { padding: 0; margin: 0; list-style: none; }
+.menu-base-dishes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content max-content;
+  align-items: baseline;
+  gap: 6px clamp(8px, 2vw, 30px);
+  padding-block: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.menu-base-dishes li:first-child { padding-top: 0; }
+.menu-base-dishes li > :nth-child(2) { color: var(--muted); font-size: .85rem; }
+.menu-base-dishes strong, .menu-base-tally strong { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.menu-base-tally { padding-top: 9px; font-size: .9rem; }
+.menu-base-tally span { display: flex; justify-content: space-between; gap: 8px; padding-top: 5px; }
+.menu-extras-note { margin-bottom: 12px; }
+.menu-layout .menu-presets { margin-bottom: 16px; }
+
 .menu-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(290px, .57fr);
@@ -130,6 +166,7 @@
 .menu-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 760px) {
+  .menu-base { grid-template-columns: minmax(0, 1fr); }
   .menu-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .menu-summary-jump {
     position: sticky;
@@ -151,6 +188,11 @@
   #menu-summary { scroll-margin-top: 140px; }
   .menu-category summary { min-height: 53px; }
   .menu-dish input, .menu-category summary { scroll-margin-top: 146px; }
+}
+
+@media (max-width: 380px) {
+  .menu-base-dishes li { font-size: .875rem; }
+  .menu-base-dishes li > :nth-child(2) { font-size: .8rem; }
 }
 
 @media (max-height: 700px) {
