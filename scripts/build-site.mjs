@@ -2,8 +2,13 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { menuCalculator } from './menu-calculator.mjs';
+import { launchPage } from './launch-page.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const edition = process.argv[2] ?? '--launch';
+if (process.argv.length > 3 || !['--launch', '--full'].includes(edition)) {
+  throw new Error('Usage: node scripts/build-site.mjs [--launch|--full]');
+}
 const calculatorFields = await readFile(new URL('./calculator.html', import.meta.url), 'utf8');
 const address = 'Пермь, ул. Космонавта Леонова, 61/1';
 const mapUrl = 'https://yandex.ru/maps/?text=' + encodeURIComponent(address);
@@ -616,11 +621,39 @@ const calculatorPage = layout({
   body: calculator(true),
 });
 
-for (const [file, html] of [
+function launchRedirect(destination, label) {
+  return `<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0;url=${destination}">
+  <title>Случайности</title>
+</head>
+<body>
+  <main><p><a href="${destination}">${label}</a></p></main>
+</body>
+</html>
+`;
+}
+
+const fullPages = [
   ['index.html', home()],
   ['prototype/calculator.html', calculatorPage],
   ...Object.entries(pages).map(([id, html]) => [id + '/index.html', html]),
-]) {
+];
+const launchPages = [
+  ['index.html', launchPage({ menuCalculator: () => menuCalculator({ expandSalads: false }) })],
+  ['prototype/calculator.html', launchRedirect('../#menu-calculator', 'Открыть калькулятор меню')],
+  ...routes.map(([id]) => {
+    if (['menu', 'prices'].includes(id)) return [id + '/index.html', launchRedirect('../#menu-calculator', 'Открыть калькулятор меню')];
+    if (['spaces', 'contacts'].includes(id)) return [id + '/index.html', launchRedirect('../#location', 'О площадке')];
+    return [id + '/index.html', launchRedirect('../', 'Перейти на главную')];
+  }),
+];
+
+for (const [file, html] of edition === '--full' ? fullPages : launchPages) {
   const destination = resolve(root, file);
   await mkdir(dirname(destination), { recursive: true });
   await writeFile(destination, html.replace(/[ \t]+$/gm, ''), 'utf8');

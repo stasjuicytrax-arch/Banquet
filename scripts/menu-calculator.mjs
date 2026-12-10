@@ -28,7 +28,7 @@ function menuItem({ id, name, size, unit, price, sampleQuantity, minimum }) {
   </li>`;
 }
 
-export function menuCalculator() {
+export function menuCalculator({ expandSalads = true } = {}) {
   return `<section class="menu-calculator" id="menu-calculator" aria-labelledby="menu-calculator-title">
     <div class="frame section">
       <h2 id="menu-calculator-title">Калькулятор меню</h2>
@@ -71,7 +71,7 @@ export function menuCalculator() {
             </div>
             <p class="menu-extras-note" data-menu-sample-note hidden>Порции из примера меняются вместе с числом гостей. Введённые вручную количества сохраняются.</p>
             <div class="menu-catalog">
-            ${menu.categories.map(({ name, items }) => `<details class="menu-category"${name === 'Салаты' ? ' open' : ''}>
+            ${menu.categories.map(({ name, items }) => `<details class="menu-category"${expandSalads && name === 'Салаты' ? ' open' : ''}>
               <summary><span>${escape(name)}</span><span class="menu-category-count" data-menu-category-count></span></summary>
               <ul>${items.map(menuItem).join('\n')}</ul>
             </details>`).join('\n')}

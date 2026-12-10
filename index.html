@@ -1,428 +1,935 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="launch-document">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f2ee">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Банкетная площадка «Случайности» в Перми. Ресторан, летняя площадка и проект купольного шатра.">
-  <title>Случайности · Банкетная площадка в Перми</title>
-  <link rel="preload" href="prototype/hero-bloom-powder.png" as="image">
-  <link rel="stylesheet" href="./prototype/site-effects.css?v=4">
+  <meta name="description" content="«Случайности» — новая банкетная площадка в Перми с купольным шатром до 200 гостей. Открытие запланировано на апрель 2027 года.">
+  <title>Случайности · Новая банкетная площадка в Перми</title>
   <link rel="preload" href="./prototype/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./prototype/site-effects.css?v=4">
   <link rel="stylesheet" href="./prototype/fonts/fonts.css?v=2">
   <link rel="stylesheet" href="./prototype/site.css?v=22">
-  <link rel="stylesheet" href="prototype/hero-bloom.css?v=7">
-
-  <link rel="stylesheet" href="./prototype/calculator.css?v=7">
-  <script src="./prototype/site.js?v=11" defer></script>
-  <script src="./prototype/vendor/gsap.min.js" defer></script>
-  <script src="./prototype/vendor/ScrollTrigger.min.js" defer></script>
-  <script type="module" src="./prototype/venue-3d.js?v=4"></script>
-  <script src="./prototype/home-motion.js?v=6" defer></script>
-  <script src="./prototype/calculator.js" defer></script>
+  <link rel="stylesheet" href="./prototype/menu-calculator.css?v=2">
+  <link rel="stylesheet" href="./prototype/launch-page.css?v=1">
+  <script src="./prototype/menu-calculator.js?v=3" defer></script>
 </head>
-<body id="top" class="home-page">
+<body id="top" class="launch-page">
   <div class="site-grain" aria-hidden="true"></div>
-  <svg class="glass-definition" width="0" height="0" aria-hidden="true" focusable="false">
-    <filter id="de-liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feImage id="liquid-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
-      <feDisplacementMap in="SourceGraphic" in2="map" scale="32" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
-
   <a class="skip" href="#main">К содержанию</a>
-  <header class="site-header">
-    <div class="nav-pill">
-      <div class="nav-glass glass glass-nav" aria-hidden="true"></div>
-      <a class="nav-logo" href="./" aria-label="Случайности, главная">
-        <img src="./prototype/wordmark-light.svg?v=3" width="1376" height="222" alt="">
-      </a>
-      <nav class="nav-links" aria-label="Основное меню">
-        <a class="nav-item" style="--i:0" href="./weddings/">Свадьбы</a>
-<a class="nav-item" style="--i:1" href="./corporate/">Корпоративы</a>
-<a class="nav-item" style="--i:2" href="./spaces/">Пространства</a>
-<a class="nav-item" style="--i:3" href="./contacts/">Контакты</a>
-      </nav>
-      <button class="nav-burger" type="button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
-    </div>
-  </header>
-  <dialog class="nav-dialog" id="mobile-menu" aria-label="Меню">
-    <div class="dialog-header">
-      <a href="./" aria-label="Случайности, главная"><img src="./prototype/wordmark-light.svg?v=3" width="1376" height="222" alt=""></a>
-      <button class="icon-button" type="button" data-close autofocus aria-label="Закрыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    </div>
-    <nav aria-label="Все страницы">
-      <a href="./weddings/" class="dialog-link" style="--i:0"><span class="dialog-index" aria-hidden="true">01</span><span>Свадьбы</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
-<a href="./corporate/" class="dialog-link" style="--i:1"><span class="dialog-index" aria-hidden="true">02</span><span>Корпоративы</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
-<a href="./spaces/" class="dialog-link" style="--i:2"><span class="dialog-index" aria-hidden="true">03</span><span>Пространства</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
-<a href="./menu/" class="dialog-link" style="--i:3"><span class="dialog-index" aria-hidden="true">04</span><span>Кухня и меню</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
-<a href="./gallery/" class="dialog-link" style="--i:4"><span class="dialog-index" aria-hidden="true">05</span><span>Фото и видео</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
-<a href="./stay/" class="dialog-link" style="--i:5"><span class="dialog-index" aria-hidden="true">06</span><span>Проживание</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
-<a href="./prices/" class="dialog-link" style="--i:6"><span class="dialog-index" aria-hidden="true">07</span><span>Цены и услуги</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
-<a href="./contacts/" class="dialog-link" style="--i:7"><span class="dialog-index" aria-hidden="true">08</span><span>Контакты</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></a>
-    </nav>
-    <div class="dialog-bottom">
-      <address>Пермь, ул. Космонавта Леонова, 61/1</address>
-      <a class="primary plain-button" href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B0%20%D0%9B%D0%B5%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%2061%2F1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 10.5-7 10.5S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg> Открыть на карте</a>
-    </div>
-  </dialog>
-  <main id="main">
-    <section class="bloom-hero" aria-labelledby="hero-title">
-      <div class="bloom-art" aria-hidden="true">
-        <img src="prototype/hero-bloom-powder.png" width="1774" height="887" fetchpriority="high" alt="">
-      </div>
-      <div class="frame bloom-content">
-        <h1 id="hero-title">Случайности,<br>которые <span class="bloom-word">становятся</span><br>воспоминаниями</h1>
-        <div class="bloom-intro">
-          <p>Банкетная площадка среди зелени в Перми. Для свадеб, корпоративов и частных праздников.</p>
-          <a class="primary sweep-control" href="contacts/#request"><span class="sweep-label">Выбрать дату</span><span class="sweep-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a>
-        </div>
-      </div>
-      <div class="frame bloom-bottom">
-        <a class="bloom-preview" href="#spaces">
-          <img src="prototype/veranda.png" width="1536" height="1024" alt="" decoding="async">
-          <span>Посмотреть площадку <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></span>
-        </a>
-        <a class="bloom-next" href="#location">О площадке <svg class="bloom-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="hero-capacities" role="group" aria-label="Вместимость площадок">
-    <a class="hero-capacity glass" href="spaces/#restaurant">
-      <span class="hero-capacity-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16h16M6 16a6 6 0 0 1 12 0M12 10V8M3 19h18"/></svg>Ресторан</span>
-      <span class="hero-capacity-number">до <strong>50</strong> гостей</span>
-    </a><a class="hero-capacity glass" href="spaces/#summer">
-      <span class="hero-capacity-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-6 9 6M5 10h14v10H5zM9 20v-6h6v6"/></svg>Летняя площадка</span>
-      <span class="hero-capacity-number">до <strong>60</strong> гостей</span>
+  <header class="launch-header frame">
+    <a class="launch-wordmark" href="#top" aria-label="Случайности, в начало страницы">
+      <img src="./prototype/wordmark.svg?v=3" width="1376" height="222" alt="">
     </a>
-  </div>
+    <nav aria-label="Разделы сайта">
+      <a href="#location">Площадка</a>
+      <a href="#menu-calculator">Калькулятор меню</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="launch-hero frame" aria-labelledby="launch-title">
+      <div class="launch-hero-copy">
+        <h1 id="launch-title"><span>Новая площадка</span> <span>для ваших событий</span></h1>
+        <p class="launch-lead">Купольный шатёр в Перми для свадеб, корпоративов и частных праздников.</p>
+        <p class="launch-opening">Планируем открытие в <time datetime="2027-04">апреле&nbsp;2027</time></p>
+        <a class="primary tonal plain-button" href="#menu-calculator">Рассчитать меню</a>
       </div>
+      <figure class="launch-poster">
+        <img src="./prototype/project-media/opening-poster.jpg" width="905" height="1280" fetchpriority="high"
+          alt="Афиша новой площадки «Случайности» с изображением купольного шатра на закате">
+      </figure>
     </section>
-    <section class="location" id="location" aria-labelledby="location-title">
-    <div class="location-inner frame section">
-      <div class="location-heading">
-        <h2 id="location-title"><span>В Перми,</span> <span>среди зелени</span></h2>
-        <p>Ресторан и летняя площадка среди деревьев. На соседней поляне планируется купольный шатёр.</p>
-      </div>
-      <div class="location-view">
-        <figure class="location-picture">
-          <img class="" src="./prototype/project-media/grounds-overview.jpg" width="2400" height="1792" alt="Вид сверху на шатёр и террасу на закате" loading="lazy" decoding="async">
-          <canvas class="woodland-canvas" data-woodland aria-hidden="true" hidden></canvas>
-          <figcaption class="location-media-note">Визуализация проекта</figcaption>
-        </figure>
-        <div class="location-press" aria-hidden="true">
-          <svg class="pressed-leaf" viewBox="0 0 132 159" fill="none" aria-hidden="true" focusable="false"><path d="M24 146c12-24 20-36 35-54M49 108C21 87 32 43 116 10c-4 54-23 102-67 98Z" fill="#d6dfc1" stroke="#4a694b" stroke-width="1.15" stroke-linejoin="round"/><path d="M31 134c18-31 44-58 72-108M55 101c5-15 1-29-3-41m13 28c4-15 1-30-2-39m13 23c2-13 1-24-1-32m11 16 1-21M51 107c14-8 25-10 38-13m-25-5c10-4 22-7 33-12m-22-3c7-4 18-8 27-14m-16-3 20-12" stroke="var(--ink)" stroke-width=".9" stroke-linecap="round"/></svg>
+    <section class="launch-location" id="location" aria-labelledby="launch-location-title">
+      <div class="frame launch-location-grid">
+        <div class="launch-location-copy">
+          <h2 id="launch-location-title">О площадке</h2>
+          <p>Площадка в 15 минутах от центра Перми, рядом с новым зоопарком.</p>
         </div>
-      </div>
-      <div class="location-address">
-        <address><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 10.5-7 10.5S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>Пермь, ул. Космонавта Леонова, 61/1</address>
-        <p><span class="detail-icon" aria-hidden="true"><svg class="parking-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 11l1.5-4.5h11L19 11M5 17v2m14-2v2M7.5 14h1m7 0h1M5 11h14l1 2v4H4v-4z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Парковка на 20 машин</p>
-        <a class="map-link sweep-control" href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B0%20%D0%9B%D0%B5%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%2061%2F1" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 10.5-7 10.5S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>
-    <span class="sweep-label">Открыть на карте</span><span class="sweep-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></span>
-  </a>
-      </div>
-    </div>
-  </section>
-    <section class="frame section spaces" id="spaces" aria-labelledby="spaces-title">
-    <div class="spaces-intro">
-      <h2 id="spaces-title">Выберите своё пространство</h2>
-      <p>Ужин с близкими, летний банкет или большой праздник под куполом.</p>
-    </div>
-    <div class="space-gallery" data-spaces>
-      <div class="space-tabs" role="tablist" aria-label="Пространства площадки">
-        <button class="space-tab" type="button" role="tab" id="space-tab-restaurant" aria-selected="true" tabindex="0" aria-controls="space-panel-restaurant">
-          <span class="space-tab-icon detail-icon" aria-hidden="true"><svg class="space-symbol" viewBox="0 0 40 34" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20h30M8 20c0-7 5-12 12-12s12 5 12 12M20 8V5M4 24h32l-3 4H7z"/></g></svg></span>
-          <span class="space-tab-title">Ресторан</span>
-          <span class="space-tab-title-mobile">Ресторан</span>
-          <span class="space-tab-meta">До 50 гостей</span>
-        </button>
-<button class="space-tab" type="button" role="tab" id="space-tab-summer" aria-selected="false" tabindex="-1" aria-controls="space-panel-summer">
-          <span class="space-tab-icon detail-icon" aria-hidden="true"><svg class="space-symbol" viewBox="0 0 40 34" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 15 20 5l16 10M8 15h24M8 28V15m24 0v13M5 28h30M15 28v-7h10v7"/></g></svg></span>
-          <span class="space-tab-title">Летняя площадка</span>
-          <span class="space-tab-title-mobile">Летняя</span>
-          <span class="space-tab-meta">До 60 гостей</span>
-        </button>
-<button class="space-tab" type="button" role="tab" id="space-tab-dome" aria-selected="false" tabindex="-1" aria-controls="space-panel-dome">
-          <span class="space-tab-icon detail-icon" aria-hidden="true"><svg class="space-symbol" viewBox="0 0 40 34" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 27a16 16 0 0 1 32 0ZM5 23l8-10 7 14 7-14 8 10M13 13h14"/></g></svg></span>
-          <span class="space-tab-title">Купольный шатёр</span>
-          <span class="space-tab-title-mobile">Шатёр</span>
-          <span class="space-tab-meta">До 150 гостей <span>· В проекте</span></span>
-        </button>
-      </div>
-      <div class="space-scenes">
-        <article class="space-scene" id="space-panel-restaurant" role="tabpanel" tabindex="0" aria-labelledby="space-tab-restaurant" aria-hidden="false">
-          <figure class="space-scene-media">
-            <img src="./prototype/restaurant-reference.png" width="1536" height="1024" alt="Длинный банкетный стол в зале ресторана" loading="lazy" decoding="async">
-            <figcaption>Иллюстрация интерьера</figcaption>
-          </figure>
-          <header class="space-scene-summary">
-            <h3>Ресторан</h3>
-            <p>До 50 гостей</p>
-          </header>
-          <div class="space-scene-copy">
-            <p>Для семейного праздника, небольшого банкета или ужина с командой. Меню готовит кухня площадки.</p>
-            <a class="primary tonal plain-button" href="./spaces/#restaurant">Подробнее</a>
+        <dl class="launch-facts">
+          <div class="launch-capacity">
+            <dt>Купольный шатёр</dt>
+            <dd>До <strong>200</strong> гостей</dd>
           </div>
-        </article>
-<article class="space-scene" id="space-panel-summer" role="tabpanel" tabindex="0" aria-labelledby="space-tab-summer" aria-hidden="true" inert>
-          <figure class="space-scene-media">
-            <img src="./prototype/veranda.png" width="1536" height="1024" alt="Гости за столом на крытой площадке среди деревьев" loading="lazy" decoding="async">
-            <figcaption>Иллюстрация летней площадки</figcaption>
-          </figure>
-          <header class="space-scene-summary">
-            <h3>Летняя площадка</h3>
-            <p>До 60 гостей</p>
-          </header>
-          <div class="space-scene-copy">
-            <p>Летний банкет среди зелени, встреча гостей или вечерняя программа на воздухе.</p>
-            <a class="primary tonal plain-button" href="./spaces/#summer">Подробнее</a>
+          <div>
+            <dt>Своя кухня</dt>
+            <dd>Приготовление блюд и обслуживание банкета на площадке</dd>
           </div>
-        </article>
-<article class="space-scene" id="space-panel-dome" role="tabpanel" tabindex="0" aria-labelledby="space-tab-dome" aria-hidden="true" inert>
-          <figure class="space-scene-media">
-            <img src="./prototype/project-media/marquee-front.jpg" width="2000" height="1500" alt="Белый арочный шатёр перед деревянной террасой" loading="lazy" decoding="async">
-            <figcaption>Визуализация проекта</figcaption>
-          </figure>
-          <header class="space-scene-summary">
-            <h3>Купольный шатёр</h3>
-            <p>До 150 гостей · В проекте</p>
-          </header>
-          <div class="space-scene-copy">
-            <p>На большой поляне планируется купольный шатёр для свадеб, корпоративов и больших банкетов.</p>
-            <a class="primary tonal plain-button" href="./spaces/#dome">Подробнее</a>
+          <div>
+            <dt>Свет и звук</dt>
+            <dd>Музыкальное и световое оборудование для вашего события</dd>
           </div>
-        </article>
-      </div>
-    </div>
-    <noscript><a class="primary tonal plain-button" href="./spaces/">Посмотреть все пространства</a></noscript>
-  </section>
-    <section class="gifts-section" id="gifts">
-      <div class="frame section gifts-home">
-        <h2>Свадебные подарки от «Случайностей»</h2>
-        <div class="gift-gallery"><article class="gift">
-    <img class="" src="./prototype/tesla.webp" width="1200" height="800" alt="" loading="lazy" decoding="async"><span class="gift-icon detail-icon" aria-hidden="true"><svg class="gift-car" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path d="M5 16l2.6-6h13.8l3.6 6m-20 0h20l2 2v6H3v-6l2-2Zm2 8v2m16-2v2M7 20h2m12 0h2M26 6v6m-3-3h6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Tesla с водителем</h3><p>Автомобиль с личным водителем на весь день свадьбы.</p>
-  </article>
-<article class="gift">
-    <img class="" src="./prototype/couple.webp" width="1290" height="860" alt="" loading="lazy" decoding="async"><h3>Номер для молодожёнов</h3><p>После праздника можно остаться на площадке.</p>
-  </article>
-<article class="gift">
-    <img class="" src="./prototype/spa.webp" width="800" height="800" alt="" loading="lazy" decoding="async"><h3>Хамам и бассейн</h3><p>Три часа отдыха на следующий день после свадьбы.</p>
-  </article></div>
-        <a class="primary tonal plain-button" href="weddings/#gifts">Все свадебные подарки</a>
-      </div>
-    </section>
-    <section id="production" class="feature-section feature-dark feature-film feature-torn">
-    <svg class="paper-edge paper-edge--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1440V42Q1428 36 1414 42L1397 46L1383 44Q1369 47 1356 53Q1348 56 1338 52L1324 50Q1308 46 1297 49L1284 46L1266 47Q1247 45 1235 39L1221 39Q1206 32 1194 38L1178 35Q1165 31 1153 40L1139 42Q1124 51 1108 48L1095 49Q1082 53 1071 50L1058 44Q1047 45 1036 39Q1029 36 1020 43L1005 48L987 48Q971 51 959 46L944 47Q929 48 916 54L904 53Q890 51 878 44L864 43Q851 36 839 41L824 44Q805 43 791 38L777 42Q759 45 748 51L733 51Q719 55 705 49L693 49Q680 56 665 51L652 47L638 48Q625 41 612 38L597 38Q585 39 568 33Q560 29 553 36L540 38Q529 46 515 46L502 48Q483 48 468 44L452 48L436 45Q422 41 412 47L396 50Q381 55 367 52L352 50Q341 55 326 50L312 46Q299 46 287 40L273 41L258 46Q244 42 231 42L216 44Q203 43 187 39L173 42Q160 41 145 36Q134 31 124 37L109 39Q96 44 82 46L68 45Q54 49 40 51L25 48Q12 51 0 49Z"/></svg>
-    <canvas class="stage-lights" data-stage-lights aria-hidden="true" hidden></canvas>
-    <svg class="stage-lights-mobile" viewBox="0 0 1919 820" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="stage-beam" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop stop-color="#fff3d6" stop-opacity=".94"/>
-          <stop offset=".35" stop-color="#ffcf9a" stop-opacity=".58"/>
-          <stop offset="1" stop-color="#ffbf93" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="stage-beam-violet" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop stop-color="#f9eaff" stop-opacity=".88"/>
-          <stop offset=".35" stop-color="#d9b1ff" stop-opacity=".5"/>
-          <stop offset="1" stop-color="#d9b1ff" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <g transform="translate(1284 380)"><path class="stage-beam stage-beam-left" d="M-4 0H4L78 312H-78Z" fill="url(#stage-beam)"/></g>
-      <g transform="translate(1401 380)"><path class="stage-beam stage-beam-center" d="M-4 0H4L66 285H-66Z" fill="url(#stage-beam-violet)"/></g>
-      <g transform="translate(1508 384)"><path class="stage-beam stage-beam-right" d="M-4 0H4L82 316H-82Z" fill="url(#stage-beam)"/></g>
-    </svg>
-    <div class="frame section feature">
-      <img class="feature-image" src="./prototype/dance-panorama.png" width="1919" height="820" alt="Гости танцуют перед освещённой сценой среди деревьев" loading="lazy" decoding="async">
-      <div class="feature-copy">
-      <span class="stage-icon detail-icon" aria-hidden="true"><svg class="stage-disco" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="17" r="9"/><ellipse cx="15" cy="17" rx="4.5" ry="9"/><path d="M6 17h18M8 12.5q7 4 14 0M8 21.5q7-4 14 0M15 8V4m12 1v6m-3-3h6M4 4v5M1.5 6.5h5"/></g></svg></span>
-      <h2>Танцы под открытым небом</h2><p>Свет, звук, экраны и уличная дискотека. Диджеи и техническая команда помогают собрать программу под ваш формат.</p>
-      <a class="text-link sweep-action sweep-control" href="corporate/#production"><span class="sweep-label">Технические возможности</span><span class="sweep-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M5 3h8v8"/></svg></span></a></div>
-    </div>
-    <svg class="paper-edge paper-edge--bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 52Q13 48 24 44L38 45Q52 41 66 38L79 39Q92 39 108 34Q117 31 126 36L142 41L157 46Q169 43 181 47L194 51Q208 54 223 50L238 49Q253 45 267 50L280 51Q294 49 306 45L318 47Q331 45 348 40L363 40Q380 40 392 35Q399 31 410 37L423 43Q436 48 448 50L463 48L477 54Q491 55 506 51L520 48Q532 42 547 45L561 46Q576 43 592 42L605 45Q617 43 629 38L644 41L655 43Q669 39 676 34Q686 30 698 36L712 41Q727 44 742 44L756 47Q768 51 781 48L797 48Q810 52 825 55Q835 56 848 52L864 53Q877 52 890 48L904 47L919 45Q933 41 946 37L961 38Q976 37 990 33Q1001 29 1009 35L1024 39Q1035 43 1049 46L1064 44Q1081 47 1094 50L1108 47L1125 48Q1138 53 1153 49L1167 47Q1183 48 1199 45Q1210 40 1224 42L1238 42Q1250 36 1261 35L1274 38Q1288 39 1303 45L1319 45L1332 47Q1345 51 1358 52L1373 50Q1387 52 1401 55L1416 52L1440 53V80H0Z"/></svg>
-  </section>
-    <section class="hospitality frame section" aria-labelledby="hospitality-title">
-    <h2 id="hospitality-title">Что мы берём на себя</h2>
-    <article class="hospitality-row" id="kitchen">
-      <span class="hospitality-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path class="cloche-lid" d="M9 31a15 15 0 0 1 30 0M24 16v-2m-2 0a2 2 0 1 1 4 0M15 27a10 10 0 0 1 5-6"/><path d="M6 34h36l-3 4H9l-3-4Z"/><path class="cloche-rays" d="m33 9 2-3m4 8 4-1"/></svg></span>
-      <h3>Своя кухня</h3>
-      <p>Горячие блюда готовим на площадке к подаче. Меню составляем под формат праздника.</p>
-      <a class="primary tonal plain-button" href="menu/">Посмотреть меню</a>
-    </article>
-    <article class="hospitality-row" id="team">
-      <span class="hospitality-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M23 8c.9 8.7 4.3 12.1 13 13-8.7.9-12.1 4.3-13 13-.9-8.7-4.3-12.1-13-13 8.7-.9 12.1-4.3 13-13Z"/><path d="M37 7v8m-4-4h8"/><path d="M10 29v10m-5-5h10"/><path d="m34 32 2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4Z"/></svg></span>
-      <h3>Организация праздника</h3>
-      <p>Менеджер, ведущие, артисты, декор и сценарий. Можно собрать праздник с нашей командой или выбрать отдельные услуги.</p>
-      <a class="primary tonal plain-button" href="prices/">Цены и услуги</a>
-    </article>
-  </section>
-  <section class="stay-story" id="stay" aria-labelledby="stay-title">
-    <div class="frame section stay-inner">
-      <h2 id="stay-title"><span>Праздник закончился.</span> <span>Отдых продолжается.</span></h2>
-      <div class="stay-media">
-        <figure class="stay-picture"><img class="" src="./prototype/room.webp" alt="Светлый гостевой номер" loading="lazy" decoding="async"></figure>
-        <p class="stay-count">
-          <svg class="stay-cord" viewBox="0 0 88 68" fill="none" aria-hidden="true" focusable="false"><path d="M44 62c-1-13-20-12-26-28C12 17 28 7 42 13c17 7 23 32 8 39-11 6-17-6-10-12 7-6 19 0 26-9 6-8-1-20-8-26" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round"/><path d="M44 62c-1-13-20-12-26-28C12 17 28 7 42 13c17 7 23 32 8 39-11 6-17-6-10-12 7-6 19 0 26-9 6-8-1-20-8-26" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="2 3" stroke-linecap="round"/></svg>
-          <strong>7</strong> номеров
-        </p>
-      </div>
-      <div class="stay-details">
-        <p>Гости могут остаться после вечеринки, а молодожёнов ждёт отдельный номер.</p>
-        <a class="primary tonal plain-button" href="stay/">Посмотреть проживание</a>
-      </div>
-    </div>
-  </section>
-    <section class="section frame home-gallery" id="gallery"><div class="section-intro"><h2>Как может выглядеть праздник</h2><a class="primary tonal plain-button" href="gallery/">Открыть галерею</a></div><div class="gallery" data-gallery>
-    <div class="photo-grid"><figure data-photo-group="weddings">
-      <button type="button" data-photo data-src="./prototype/project-media/wedding-marquee.jpg" data-caption="Первый танец у шатра · Визуализация проекта" aria-label="Открыть изображение: Первый танец у шатра"><img class="" src="./prototype/project-media/thumb-wedding-marquee.jpg" width="880" height="657" alt="" loading="lazy" decoding="async"></button>
-      <figcaption>Первый танец у шатра</figcaption>
-    </figure>
-<figure data-photo-group="venue">
-      <button type="button" data-photo data-src="./prototype/project-media/grounds-overview.jpg" data-caption="Вид на территорию на закате · Визуализация проекта" aria-label="Открыть изображение: Вид на территорию на закате"><img class="" src="./prototype/project-media/thumb-grounds-overview.jpg" width="880" height="657" alt="" loading="lazy" decoding="async"></button>
-      <figcaption>Вид на территорию на закате</figcaption>
-    </figure>
-<figure data-photo-group="parties corporate">
-      <button type="button" data-photo data-src="./prototype/project-media/dance-terrace.jpg" data-caption="Танцы у перголы-сцены · Визуализация проекта" aria-label="Открыть изображение: Танцы у перголы-сцены"><img class="" src="./prototype/project-media/thumb-dance-terrace.jpg" width="657" height="880" alt="" loading="lazy" decoding="async"></button>
-      <figcaption>Танцы у перголы-сцены</figcaption>
-    </figure></div>
-    <p data-gallery-empty role="status" hidden>Фотографии в этой категории пока не добавлены.</p>
-    <dialog class="photo-dialog" aria-label="Просмотр фотографий">
-      <button class="icon-button close-photo" type="button" data-close aria-label="Закрыть фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-      <img alt=""><div class="photo-controls"><button type="button" data-prev aria-label="Предыдущее фото">←</button><p></p><button type="button" data-next aria-label="Следующее фото">→</button></div>
-    </dialog>
-  </div></section>
-    <section class="event-calculator" id="event-calculator" aria-labelledby="calculator-title">
-    <div class="frame section">
-      <h2 id="calculator-title">Калькулятор мероприятия</h2>
-      <p class="calc-lede">Выберите формат и количество гостей, чтобы посмотреть расчёт и пример заявки для менеджера.</p>
-          <div class="calculator">
-      <form class="inputs" id="calculator" autocomplete="off">
-        <fieldset>
-          <legend>Формат мероприятия</legend>
-          <div class="formats">
-            <label class="format"><input type="radio" name="event" value="wedding" checked><span>Свадьба</span></label>
-            <label class="format"><input type="radio" name="event" value="corporate"><span>Корпоратив</span></label>
-            <label class="format"><input type="radio" name="event" value="birthday"><span>День рождения</span></label>
+          <div>
+            <dt>Парковка</dt>
+            <dd>15 машиномест</dd>
           </div>
-        </fieldset>
-
-        <div>
-          <div class="guest-heading">
-            <label class="field-label" for="guests">Количество гостей</label>
-            <input id="guests" name="guests" type="number" inputmode="numeric" min="20" max="150" step="1" value="100" required>
-          </div>
-          <input id="guest-range" name="guestRange" type="range" min="20" max="150" value="100" aria-label="Количество гостей, ползунок">
-          <div class="range-limits"><span>20 гостей</span><span>150 гостей</span></div>
-        </div>
-
-        <label class="service">
-          <input type="checkbox" name="fullService">
-          <span>Организация под ключ</span>
-        </label>
-
-        <div>
-          <label class="field-label" for="event-date">Желаемая дата <span class="optional">по желанию</span></label>
-          <input id="event-date" name="eventDate" type="date">
-        </div>
-      </form>
-
-      <section class="summary" aria-labelledby="estimate-title">
-        <div>
-          <div class="estimate-heading">
-            <h3 id="estimate-title">Пример расчёта</h3>
-            <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 4h12v16l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 20V4ZM9 8h6m-6 3h6m-6 3h3"/></svg></span>
-          </div>
-          <output id="estimate" class="estimate" form="calculator" for="guests guest-range" aria-describedby="pricing-note"></output>
-          <p class="pricing-note" id="pricing-note">Условная стоимость для демонстрации</p>
-        </div>
-        <dl class="receipt">
-          <div><dt>Формат</dt><dd id="summary-format"></dd></div>
-          <div><dt>Гости</dt><dd id="summary-guests"></dd></div>
-          <div><dt>На гостя</dt><dd id="summary-rate"></dd></div>
-          <div id="service-line" hidden><dt>Под ключ</dt><dd id="summary-service"></dd></div>
         </dl>
-        <button class="primary plain-button" type="submit" form="calculator" aria-controls="application" aria-expanded="false" id="show-application" disabled>Посмотреть заявку</button>
-      </section>
-    </div>
-
-    <section class="application" id="application" aria-labelledby="application-title" tabindex="-1" hidden>
-      <h3 id="application-title">Пример заявки для менеджера</h3>
-      <p>Проверьте параметры и перенесите их в форму заявки.</p>
-      <dl class="receipt">
-        <div><dt>Формат</dt><dd id="application-format"></dd></div>
-        <div><dt>Гости</dt><dd id="application-guests"></dd></div>
-        <div><dt>Дата</dt><dd id="application-date"></dd></div>
-        <div><dt>Организация под ключ</dt><dd id="application-service"></dd></div>
-        <div><dt>Условная сумма</dt><dd id="application-estimate"></dd></div>
-      </dl>
-      <div class="actions">
-        <a class="primary tonal plain-button" id="transfer-application" href="#request">Перенести в заявку</a>
-        <button type="button" class="back" id="edit-calculation">Вернуться к расчёту</button>
       </div>
     </section>
-    <noscript><p>Для работы калькулятора включите JavaScript в браузере.</p></noscript>
-
+    <div id="event-calculator" aria-hidden="true"></div>
+    <section class="menu-calculator" id="menu-calculator" aria-labelledby="menu-calculator-title">
+    <div class="frame section">
+      <h2 id="menu-calculator-title">Калькулятор меню</h2>
+      <p class="menu-calculator-intro">Укажите число гостей. Мы посчитаем базовую подачу на каждый стол, а вы сможете добавить салаты, горячее и напитки.</p>
+      <noscript><p>Для расчёта меню включите JavaScript в браузере.</p></noscript>
+      <form class="menu-builder" data-menu-calculator data-service="15" data-sample-guests="60" data-table-seats="8" autocomplete="off" hidden>
+        <div class="menu-toolbar">
+          <div class="menu-guest-field">
+            <label for="menu-guests">Количество гостей</label>
+            <input id="menu-guests" name="guests" type="number" inputmode="numeric" min="1" max="150" step="1" value="8" required aria-describedby="menu-guests-error">
+            <p class="menu-input-error" id="menu-guests-error" hidden>Укажите целое число от 1 до 150.</p>
+          </div>
+        </div>
+        <section class="menu-base" aria-labelledby="menu-base-title">
+          <div class="menu-base-head">
+            <h3 id="menu-base-title">Базовый стол</h3>
+            <p>До 8 гостей за столом</p>
+            <p class="menu-base-price"><strong>5 520 ₽</strong> за стол без обслуживания</p>
+          </div>
+          <div class="menu-base-breakdown">
+            <ul class="menu-base-dishes" aria-label="Состав одного стола">
+              <li data-menu-base data-price="152000" data-size="310" data-unit="г" data-quantity="1">
+                <span data-menu-base-label>Мясное ассорти</span><span>1 × 310 г</span><strong>1 520 ₽</strong>
+              </li>
+<li data-menu-base data-price="92000" data-size="600" data-unit="г" data-quantity="1">
+                <span data-menu-base-label>Фруктовое ассорти</span><span>1 × 600 г</span><strong>920 ₽</strong>
+              </li>
+<li data-menu-base data-price="65000" data-size="350" data-unit="г" data-quantity="1">
+                <span data-menu-base-label>Овощное ассорти</span><span>1 × 350 г</span><strong>650 ₽</strong>
+              </li>
+<li data-menu-base data-price="165000" data-size="460" data-unit="г" data-quantity="1">
+                <span data-menu-base-label>Сырная тарелка</span><span>1 × 460 г</span><strong>1 650 ₽</strong>
+              </li>
+<li data-menu-base data-price="78000" data-size="210" data-unit="г" data-quantity="1">
+                <span data-menu-base-label>Баклажанные рулетики</span><span>1 × 210 г</span><strong>780 ₽</strong>
+              </li>
+            </ul>
+            <div class="menu-base-tally">
+              <span>Столов в расчёте <strong data-menu-result="tables">—</strong></span>
+              <span>Базовая подача на банкет <strong data-menu-result="baseTally">—</strong></span>
+            </div>
+          </div>
+        </section>
+        <div class="menu-layout">
+          <a class="menu-summary-jump" href="#menu-summary"><span>К расчёту</span><strong aria-hidden="true" data-menu-result="quick">0 ₽</strong></a>
+          <section aria-labelledby="menu-extras-title">
+            <h3 id="menu-extras-title">Добавить блюда и напитки</h3>
+            <p class="menu-extras-note">Указывайте количество дополнительных порций на весь банкет.</p>
+            <div class="menu-presets">
+              <button type="button" class="primary plain-button" data-menu-sample>Заполнить пример</button>
+              <button type="button" class="menu-clear" data-menu-clear disabled>Очистить добавленное</button>
+            </div>
+            <p class="menu-extras-note" data-menu-sample-note hidden>Порции из примера меняются вместе с числом гостей. Введённые вручную количества сохраняются.</p>
+            <div class="menu-catalog">
+            <details class="menu-category">
+              <summary><span>Холодные закуски</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-12">Ассорти мясное (буженина, язык говяжий отварной, ростбиф, куриный рулет)</label>
+      <p class="menu-dish-meta" id="menu-item-12-meta">310 г · 1 520 ₽ за порцию · здесь только дополнительные порции</p>
+      <p class="menu-input-error" id="menu-item-12-error" hidden></p>
     </div>
-  </section>
-    <section class="request-section request-finale" id="request" aria-labelledby="request-title">
-    <img class="request-backdrop" src="./prototype/request-garden.png" width="1536" height="1024" alt="" loading="lazy" decoding="async">
-    <div class="frame section request-layout">
-      <div><h2 id="request-title">Давайте устроим вашу случайность</h2>
-        <p>Подготовьте параметры праздника, чтобы обсудить их с командой площадки.</p>
-
-      </div>
-      <form class="request-form" data-request>
-        <svg class="request-seal" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false"><path d="M36 2c8 0 11 4 16 6 8 4 11 8 14 15 4 8 4 18 1 24-3 9-7 13-15 17-8 4-13 6-21 5-9-1-17-5-22-12-4-5-7-12-7-20 0-9 4-16 8-22C17 6 26 2 36 2Z" fill="var(--accent)" stroke="var(--accent-strong)"/><circle cx="36" cy="36" r="26" stroke="var(--accent-strong)"/><g transform="translate(18 29) scale(.32)" color="var(--ink)"><path fill="currentColor" d="M0 24C16 8 36 0 57 0c22 0 42 8 57 24l-14 17c-12-12-27-18-43-18-17 0-31 6-43 18Z"/></g></svg>
-        <fieldset disabled>
-        <div class="request-fields">
-          <div><label for="request-event">Формат</label><select id="request-event" name="event"><option value="wedding">Свадьба</option><option value="corporate">Корпоратив</option><option value="birthday">День рождения</option><option value="other">Другое событие</option></select></div>
-          <label>Количество гостей<input name="guests" type="number" inputmode="numeric" min="1" max="150" required></label>
-          <label>Желаемая дата<input name="date" type="date"></label>
-          <label>Имя <small>по желанию</small><input name="contact" autocomplete="given-name" maxlength="80"></label>
-          <label>Телефон <small>по желанию</small><input name="phone" type="tel" autocomplete="tel" maxlength="28"></label>
-          <label class="request-check"><input type="checkbox" name="fullService">Организация под ключ</label>
+    <input id="menu-item-12" name="menu-item-12" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-12-meta menu-item-12-error" data-menu-quantity data-price="152000" data-size="310" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-13">Антипасти (Пармская ветчина, говядина копченая, рулетики из ветчины, колбаса с/к, маслины)</label>
+      <p class="menu-dish-meta" id="menu-item-13-meta">240 г · 1 780 ₽ за порцию · от 4 порций</p>
+      <p class="menu-input-error" id="menu-item-13-error" hidden></p>
+    </div>
+    <input id="menu-item-13" name="menu-item-13" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-13-meta menu-item-13-error" data-menu-quantity data-price="178000" data-size="240" data-unit="г" data-sample="0" data-minimum="4">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-14">Ассорти рыбное (Лосось, масляная рыба, форель х/к, икра летучей рыбы, маслины, лимон)</label>
+      <p class="menu-dish-meta" id="menu-item-14-meta">250 г · 1 800 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-14-error" hidden></p>
+    </div>
+    <input id="menu-item-14" name="menu-item-14" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-14-meta menu-item-14-error" data-menu-quantity data-price="180000" data-size="250" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-15">Блинные рулетики с лососем и огурцом</label>
+      <p class="menu-dish-meta" id="menu-item-15-meta">220 г · 840 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-15-error" hidden></p>
+    </div>
+    <input id="menu-item-15" name="menu-item-15" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-15-meta menu-item-15-error" data-menu-quantity data-price="84000" data-size="220" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-16">Сельдь с картофелем и маринованным луком</label>
+      <p class="menu-dish-meta" id="menu-item-16-meta">250 г · 650 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-16-error" hidden></p>
+    </div>
+    <input id="menu-item-16" name="menu-item-16" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-16-meta menu-item-16-error" data-menu-quantity data-price="65000" data-size="250" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-17">Ассорти фруктовое (сезонные)</label>
+      <p class="menu-dish-meta" id="menu-item-17-meta">600 г · 920 ₽ за порцию · здесь только дополнительные порции</p>
+      <p class="menu-input-error" id="menu-item-17-error" hidden></p>
+    </div>
+    <input id="menu-item-17" name="menu-item-17" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-17-meta menu-item-17-error" data-menu-quantity data-price="92000" data-size="600" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-18">Ассорти овощное (огурец, томат, перец болгарский, редис, капустный салат)</label>
+      <p class="menu-dish-meta" id="menu-item-18-meta">350 г · 650 ₽ за порцию · здесь только дополнительные порции</p>
+      <p class="menu-input-error" id="menu-item-18-error" hidden></p>
+    </div>
+    <input id="menu-item-18" name="menu-item-18" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-18-meta menu-item-18-error" data-menu-quantity data-price="65000" data-size="350" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-19">Домашние маринады (патиссоны маринованные, капуста квашеная, морковь пряная, корнишоны, черри, маринованный чеснок)</label>
+      <p class="menu-dish-meta" id="menu-item-19-meta">350 г · 750 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-19-error" hidden></p>
+    </div>
+    <input id="menu-item-19" name="menu-item-19" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-19-meta menu-item-19-error" data-menu-quantity data-price="75000" data-size="350" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-20">«Грибное лукошко» (маслята, опята, грузди с запеченным картофелем и маринованным луком)</label>
+      <p class="menu-dish-meta" id="menu-item-20-meta">300 г · 750 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-20-error" hidden></p>
+    </div>
+    <input id="menu-item-20" name="menu-item-20" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-20-meta menu-item-20-error" data-menu-quantity data-price="75000" data-size="300" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-21">Сырная тарелка (Пармезан, Адыгейский, Дор блю, Филадельфия) с грушей, виноградом, медом</label>
+      <p class="menu-dish-meta" id="menu-item-21-meta">460 г · 1 650 ₽ за порцию · здесь только дополнительные порции</p>
+      <p class="menu-input-error" id="menu-item-21-error" hidden></p>
+    </div>
+    <input id="menu-item-21" name="menu-item-21" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-21-meta menu-item-21-error" data-menu-quantity data-price="165000" data-size="460" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-22">Баклажанные рулетики с сыром, чесноком и орехом</label>
+      <p class="menu-dish-meta" id="menu-item-22-meta">210 г · 780 ₽ за порцию · здесь только дополнительные порции</p>
+      <p class="menu-input-error" id="menu-item-22-error" hidden></p>
+    </div>
+    <input id="menu-item-22" name="menu-item-22" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-22-meta menu-item-22-error" data-menu-quantity data-price="78000" data-size="210" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-23">Тарталетка с лососевой икрой</label>
+      <p class="menu-dish-meta" id="menu-item-23-meta">30 г · 300 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-23-error" hidden></p>
+    </div>
+    <input id="menu-item-23" name="menu-item-23" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-23-meta menu-item-23-error" data-menu-quantity data-price="30000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-24">Тарталетка с икрой летучей рыбы (черная, красная)</label>
+      <p class="menu-dish-meta" id="menu-item-24-meta">30 г · 300 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-24-error" hidden></p>
+    </div>
+    <input id="menu-item-24" name="menu-item-24" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-24-meta menu-item-24-error" data-menu-quantity data-price="30000" data-size="30" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Салаты</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-27">Цезарь с цыпленком</label>
+      <p class="menu-dish-meta" id="menu-item-27-meta">200 г · 570 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-27-error" hidden></p>
+    </div>
+    <input id="menu-item-27" name="menu-item-27" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-27-meta menu-item-27-error" data-menu-quantity data-price="57000" data-size="200" data-unit="г" data-sample="30">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-28">Цезарь с креветками</label>
+      <p class="menu-dish-meta" id="menu-item-28-meta">190 г · 730 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-28-error" hidden></p>
+    </div>
+    <input id="menu-item-28" name="menu-item-28" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-28-meta menu-item-28-error" data-menu-quantity data-price="73000" data-size="190" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-29">Греческий салат</label>
+      <p class="menu-dish-meta" id="menu-item-29-meta">220 г · 520 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-29-error" hidden></p>
+    </div>
+    <input id="menu-item-29" name="menu-item-29" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-29-meta menu-item-29-error" data-menu-quantity data-price="52000" data-size="220" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-30">Оливье с говяжьим языком</label>
+      <p class="menu-dish-meta" id="menu-item-30-meta">200 г · 480 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-30-error" hidden></p>
+    </div>
+    <input id="menu-item-30" name="menu-item-30" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-30-meta menu-item-30-error" data-menu-quantity data-price="48000" data-size="200" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-31">Оливье с подкопченным лососем</label>
+      <p class="menu-dish-meta" id="menu-item-31-meta">200 г · 540 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-31-error" hidden></p>
+    </div>
+    <input id="menu-item-31" name="menu-item-31" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-31-meta menu-item-31-error" data-menu-quantity data-price="54000" data-size="200" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-32">Салат с ростбифом и соусом Сладкий чили</label>
+      <p class="menu-dish-meta" id="menu-item-32-meta">185 г · 670 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-32-error" hidden></p>
+    </div>
+    <input id="menu-item-32" name="menu-item-32" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-32-meta menu-item-32-error" data-menu-quantity data-price="67000" data-size="185" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-33">Салат с ростбифом и карамелизированной грушей и сыром дор-блю</label>
+      <p class="menu-dish-meta" id="menu-item-33-meta">150 г · 670 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-33-error" hidden></p>
+    </div>
+    <input id="menu-item-33" name="menu-item-33" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-33-meta menu-item-33-error" data-menu-quantity data-price="67000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-34">Салат с томленой телятиной, грибами, ароматным маслом и квашеной капустой</label>
+      <p class="menu-dish-meta" id="menu-item-34-meta">180 г · 460 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-34-error" hidden></p>
+    </div>
+    <input id="menu-item-34" name="menu-item-34" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-34-meta menu-item-34-error" data-menu-quantity data-price="46000" data-size="180" data-unit="г" data-sample="30">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-35">Салат с печеным перцем, цыпленком и кедровыми орешками</label>
+      <p class="menu-dish-meta" id="menu-item-35-meta">180 г · 750 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-35-error" hidden></p>
+    </div>
+    <input id="menu-item-35" name="menu-item-35" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-35-meta menu-item-35-error" data-menu-quantity data-price="75000" data-size="180" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-36">Салат с норвежским лососем и цитрусовой заправкой</label>
+      <p class="menu-dish-meta" id="menu-item-36-meta">170 г · 680 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-36-error" hidden></p>
+    </div>
+    <input id="menu-item-36" name="menu-item-36" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-36-meta menu-item-36-error" data-menu-quantity data-price="68000" data-size="170" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-37">Салат азиатский с лососем</label>
+      <p class="menu-dish-meta" id="menu-item-37-meta">180 г · 550 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-37-error" hidden></p>
+    </div>
+    <input id="menu-item-37" name="menu-item-37" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-37-meta menu-item-37-error" data-menu-quantity data-price="55000" data-size="180" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-38">Салат с телятиной и фасолью</label>
+      <p class="menu-dish-meta" id="menu-item-38-meta">200 г · 480 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-38-error" hidden></p>
+    </div>
+    <input id="menu-item-38" name="menu-item-38" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-38-meta menu-item-38-error" data-menu-quantity data-price="48000" data-size="200" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-39">Салат с индейкой, виноградом и фисташками</label>
+      <p class="menu-dish-meta" id="menu-item-39-meta">180 г · 660 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-39-error" hidden></p>
+    </div>
+    <input id="menu-item-39" name="menu-item-39" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-39-meta menu-item-39-error" data-menu-quantity data-price="66000" data-size="180" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Горячие закуски</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-42">Пиде — турецкая пицца с фаршем и болгарским перцем / с сыром и грушей</label>
+      <p class="menu-dish-meta" id="menu-item-42-meta">420 г · 820 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-42-error" hidden></p>
+    </div>
+    <input id="menu-item-42" name="menu-item-42" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-42-meta menu-item-42-error" data-menu-quantity data-price="82000" data-size="420" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-43">Шашлычок из свиной шеи в кисло-сладком соусе</label>
+      <p class="menu-dish-meta" id="menu-item-43-meta">110 г · 420 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-43-error" hidden></p>
+    </div>
+    <input id="menu-item-43" name="menu-item-43" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-43-meta menu-item-43-error" data-menu-quantity data-price="42000" data-size="110" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-44">Шашлычок из цыпленка в соусе терияки</label>
+      <p class="menu-dish-meta" id="menu-item-44-meta">110 г · 380 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-44-error" hidden></p>
+    </div>
+    <input id="menu-item-44" name="menu-item-44" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-44-meta menu-item-44-error" data-menu-quantity data-price="38000" data-size="110" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-45">Шашлычок из цыпленка в травах прованса</label>
+      <p class="menu-dish-meta" id="menu-item-45-meta">110 г · 380 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-45-error" hidden></p>
+    </div>
+    <input id="menu-item-45" name="menu-item-45" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-45-meta menu-item-45-error" data-menu-quantity data-price="38000" data-size="110" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-46">Посинушки мясные с горчичным соусом 6 шт</label>
+      <p class="menu-dish-meta" id="menu-item-46-meta">200 г · 420 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-46-error" hidden></p>
+    </div>
+    <input id="menu-item-46" name="menu-item-46" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-46-meta menu-item-46-error" data-menu-quantity data-price="42000" data-size="200" data-unit="г" data-sample="15">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-47">Жульен с курицей и грибами</label>
+      <p class="menu-dish-meta" id="menu-item-47-meta">120 г · 350 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-47-error" hidden></p>
+    </div>
+    <input id="menu-item-47" name="menu-item-47" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-47-meta menu-item-47-error" data-menu-quantity data-price="35000" data-size="120" data-unit="г" data-sample="30">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-48">Шашлычок из лосося и креветок с ореховым соусом</label>
+      <p class="menu-dish-meta" id="menu-item-48-meta">110 г · 610 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-48-error" hidden></p>
+    </div>
+    <input id="menu-item-48" name="menu-item-48" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-48-meta menu-item-48-error" data-menu-quantity data-price="61000" data-size="110" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Горячие блюда</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-51">Гриль ассорти (свиной шашлык, куриный шашлык; куриные, говяжьи колбаски, овощи гриль, маринованный лук, корейская морковь, лаваш, соус)</label>
+      <p class="menu-dish-meta" id="menu-item-51-meta">1000 г · 3 700 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-51-error" hidden></p>
+    </div>
+    <input id="menu-item-51" name="menu-item-51" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-51-meta menu-item-51-error" data-menu-quantity data-price="370000" data-size="1000" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-52">Филе судака с соусом на основе белого вина</label>
+      <p class="menu-dish-meta" id="menu-item-52-meta">150 г · 900 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-52-error" hidden></p>
+    </div>
+    <input id="menu-item-52" name="menu-item-52" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-52-meta menu-item-52-error" data-menu-quantity data-price="90000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-53">Филе судака с песто из петрушки</label>
+      <p class="menu-dish-meta" id="menu-item-53-meta">150 г · 900 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-53-error" hidden></p>
+    </div>
+    <input id="menu-item-53" name="menu-item-53" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-53-meta menu-item-53-error" data-menu-quantity data-price="90000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-54">Филе судака в соусе дижон</label>
+      <p class="menu-dish-meta" id="menu-item-54-meta">150 г · 900 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-54-error" hidden></p>
+    </div>
+    <input id="menu-item-54" name="menu-item-54" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-54-meta menu-item-54-error" data-menu-quantity data-price="90000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-55">Стейк из лосося</label>
+      <p class="menu-dish-meta" id="menu-item-55-meta">150 г · 1 200 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-55-error" hidden></p>
+    </div>
+    <input id="menu-item-55" name="menu-item-55" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-55-meta menu-item-55-error" data-menu-quantity data-price="120000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-56">Медальоны из свинины в беконе с соусом демиглас</label>
+      <p class="menu-dish-meta" id="menu-item-56-meta">150 г · 750 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-56-error" hidden></p>
+    </div>
+    <input id="menu-item-56" name="menu-item-56" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-56-meta menu-item-56-error" data-menu-quantity data-price="75000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-57">Томленый стейк из свиной шеи</label>
+      <p class="menu-dish-meta" id="menu-item-57-meta">150 г · 820 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-57-error" hidden></p>
+    </div>
+    <input id="menu-item-57" name="menu-item-57" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-57-meta menu-item-57-error" data-menu-quantity data-price="82000" data-size="150" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-58">Свинной стейк на кости с маринованным луком</label>
+      <p class="menu-dish-meta" id="menu-item-58-meta">200 г · 820 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-58-error" hidden></p>
+    </div>
+    <input id="menu-item-58" name="menu-item-58" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-58-meta menu-item-58-error" data-menu-quantity data-price="82000" data-size="200" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-59">Филе куриное на гриле с соусом из итальянских томатов и базилика</label>
+      <p class="menu-dish-meta" id="menu-item-59-meta">180 г · 720 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-59-error" hidden></p>
+    </div>
+    <input id="menu-item-59" name="menu-item-59" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-59-meta menu-item-59-error" data-menu-quantity data-price="72000" data-size="180" data-unit="г" data-sample="60">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-60">Рулет куриный со шпинатом и сливочным соусом</label>
+      <p class="menu-dish-meta" id="menu-item-60-meta">150 г · 720 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-60-error" hidden></p>
+    </div>
+    <input id="menu-item-60" name="menu-item-60" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-60-meta menu-item-60-error" data-menu-quantity data-price="72000" data-size="150" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Гарниры</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-63">Картофель запеченный с розмарином</label>
+      <p class="menu-dish-meta" id="menu-item-63-meta">100 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-63-error" hidden></p>
+    </div>
+    <input id="menu-item-63" name="menu-item-63" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-63-meta menu-item-63-error" data-menu-quantity data-price="18000" data-size="100" data-unit="г" data-sample="60">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-64">Рис жасмин</label>
+      <p class="menu-dish-meta" id="menu-item-64-meta">100 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-64-error" hidden></p>
+    </div>
+    <input id="menu-item-64" name="menu-item-64" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-64-meta menu-item-64-error" data-menu-quantity data-price="18000" data-size="100" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-65">Свежие овощи с базиликовой заправкой</label>
+      <p class="menu-dish-meta" id="menu-item-65-meta">100 г · 230 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-65-error" hidden></p>
+    </div>
+    <input id="menu-item-65" name="menu-item-65" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-65-meta menu-item-65-error" data-menu-quantity data-price="23000" data-size="100" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-66">Овощи гриль</label>
+      <p class="menu-dish-meta" id="menu-item-66-meta">100 г · 250 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-66-error" hidden></p>
+    </div>
+    <input id="menu-item-66" name="menu-item-66" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-66-meta menu-item-66-error" data-menu-quantity data-price="25000" data-size="100" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Хлеб</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-69">Хлебная корзинка</label>
+      <p class="menu-dish-meta" id="menu-item-69-meta">300 г · 400 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-69-error" hidden></p>
+    </div>
+    <input id="menu-item-69" name="menu-item-69" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-69-meta menu-item-69-error" data-menu-quantity data-price="40000" data-size="300" data-unit="г" data-sample="6">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Напитки</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-72">Морс</label>
+      <p class="menu-dish-meta" id="menu-item-72-meta">1000 мл · 400 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-72-error" hidden></p>
+    </div>
+    <input id="menu-item-72" name="menu-item-72" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-72-meta menu-item-72-error" data-menu-quantity data-price="40000" data-size="1000" data-unit="мл" data-sample="30">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-73">Сок</label>
+      <p class="menu-dish-meta" id="menu-item-73-meta">1000 мл · 400 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-73-error" hidden></p>
+    </div>
+    <input id="menu-item-73" name="menu-item-73" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-73-meta menu-item-73-error" data-menu-quantity data-price="40000" data-size="1000" data-unit="мл" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-74">Домашний лимонад</label>
+      <p class="menu-dish-meta" id="menu-item-74-meta">1000 мл · 400 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-74-error" hidden></p>
+    </div>
+    <input id="menu-item-74" name="menu-item-74" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-74-meta menu-item-74-error" data-menu-quantity data-price="40000" data-size="1000" data-unit="мл" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-75">Вода газ/не газ</label>
+      <p class="menu-dish-meta" id="menu-item-75-meta">500 мл · 170 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-75-error" hidden></p>
+    </div>
+    <input id="menu-item-75" name="menu-item-75" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-75-meta menu-item-75-error" data-menu-quantity data-price="17000" data-size="500" data-unit="мл" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-76">Кола/Фанта/Спрайт</label>
+      <p class="menu-dish-meta" id="menu-item-76-meta">1000 мл · 300 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-76-error" hidden></p>
+    </div>
+    <input id="menu-item-76" name="menu-item-76" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-76-meta menu-item-76-error" data-menu-quantity data-price="30000" data-size="1000" data-unit="мл" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-77">Чай пакетированный (шт.)</label>
+      <p class="menu-dish-meta" id="menu-item-77-meta">1 шт. · 90 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-77-error" hidden></p>
+    </div>
+    <input id="menu-item-77" name="menu-item-77" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-77-meta menu-item-77-error" data-menu-quantity data-price="9000" data-size="1" data-unit="шт." data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-78">Кофе черный</label>
+      <p class="menu-dish-meta" id="menu-item-78-meta">180 мл · 140 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-78-error" hidden></p>
+    </div>
+    <input id="menu-item-78" name="menu-item-78" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-78-meta menu-item-78-error" data-menu-quantity data-price="14000" data-size="180" data-unit="мл" data-sample="0">
+  </li></ul>
+            </details>
+<details class="menu-category">
+              <summary><span>Фуршет</span><span class="menu-category-count" data-menu-category-count></span></summary>
+              <ul><li class="menu-dish">
+    <div>
+      <label for="menu-item-81">Брускетта с лососем и творожным сыром</label>
+      <p class="menu-dish-meta" id="menu-item-81-meta">55 г · 380 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-81-error" hidden></p>
+    </div>
+    <input id="menu-item-81" name="menu-item-81" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-81-meta menu-item-81-error" data-menu-quantity data-price="38000" data-size="55" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-82">Брускетта с телятиной и вялеными томатами</label>
+      <p class="menu-dish-meta" id="menu-item-82-meta">65 г · 380 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-82-error" hidden></p>
+    </div>
+    <input id="menu-item-82" name="menu-item-82" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-82-meta menu-item-82-error" data-menu-quantity data-price="38000" data-size="65" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-83">Брускетта с Моцареллой и томатами</label>
+      <p class="menu-dish-meta" id="menu-item-83-meta">70 г · 300 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-83-error" hidden></p>
+    </div>
+    <input id="menu-item-83" name="menu-item-83" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-83-meta menu-item-83-error" data-menu-quantity data-price="30000" data-size="70" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-84">Канапе с ростбифом и маринованным огурцом</label>
+      <p class="menu-dish-meta" id="menu-item-84-meta">40 г · 270 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-84-error" hidden></p>
+    </div>
+    <input id="menu-item-84" name="menu-item-84" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-84-meta menu-item-84-error" data-menu-quantity data-price="27000" data-size="40" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-85">Канапе с языком и хреном</label>
+      <p class="menu-dish-meta" id="menu-item-85-meta">40 г · 270 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-85-error" hidden></p>
+    </div>
+    <input id="menu-item-85" name="menu-item-85" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-85-meta menu-item-85-error" data-menu-quantity data-price="27000" data-size="40" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-86">Мини Моцарелла с помидором черри и соусом песто</label>
+      <p class="menu-dish-meta" id="menu-item-86-meta">25 г · 220 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-86-error" hidden></p>
+    </div>
+    <input id="menu-item-86" name="menu-item-86" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-86-meta menu-item-86-error" data-menu-quantity data-price="22000" data-size="25" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-87">Канапе из сыра с маслиной</label>
+      <p class="menu-dish-meta" id="menu-item-87-meta">30 г · 220 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-87-error" hidden></p>
+    </div>
+    <input id="menu-item-87" name="menu-item-87" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-87-meta menu-item-87-error" data-menu-quantity data-price="22000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-88">Сырный шарик в икре летучей рыбы</label>
+      <p class="menu-dish-meta" id="menu-item-88-meta">15 г · 120 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-88-error" hidden></p>
+    </div>
+    <input id="menu-item-88" name="menu-item-88" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-88-meta menu-item-88-error" data-menu-quantity data-price="12000" data-size="15" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-89">Сырный шарик с орешками</label>
+      <p class="menu-dish-meta" id="menu-item-89-meta">15 г · 120 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-89-error" hidden></p>
+    </div>
+    <input id="menu-item-89" name="menu-item-89" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-89-meta menu-item-89-error" data-menu-quantity data-price="12000" data-size="15" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-90">Сельдь с картофелем на бородинском хлебе</label>
+      <p class="menu-dish-meta" id="menu-item-90-meta">45 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-90-error" hidden></p>
+    </div>
+    <input id="menu-item-90" name="menu-item-90" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-90-meta menu-item-90-error" data-menu-quantity data-price="18000" data-size="45" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-91">Греческий салат на шпажке</label>
+      <p class="menu-dish-meta" id="menu-item-91-meta">40 г · 210 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-91-error" hidden></p>
+    </div>
+    <input id="menu-item-91" name="menu-item-91" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-91-meta menu-item-91-error" data-menu-quantity data-price="21000" data-size="40" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-92">Микс салата и гриссини с соусом Цезарь</label>
+      <p class="menu-dish-meta" id="menu-item-92-meta">45 г · 280 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-92-error" hidden></p>
+    </div>
+    <input id="menu-item-92" name="menu-item-92" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-92-meta menu-item-92-error" data-menu-quantity data-price="28000" data-size="45" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-93">Сыр фета с маслинами и оливками в шоте</label>
+      <p class="menu-dish-meta" id="menu-item-93-meta">25 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-93-error" hidden></p>
+    </div>
+    <input id="menu-item-93" name="menu-item-93" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-93-meta menu-item-93-error" data-menu-quantity data-price="26000" data-size="25" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-94">Рулетик из ветчины с сыром</label>
+      <p class="menu-dish-meta" id="menu-item-94-meta">30 г · 120 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-94-error" hidden></p>
+    </div>
+    <input id="menu-item-94" name="menu-item-94" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-94-meta menu-item-94-error" data-menu-quantity data-price="12000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-95">Жареная Моцарелла с ягодным соусом</label>
+      <p class="menu-dish-meta" id="menu-item-95-meta">40 г · 250 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-95-error" hidden></p>
+    </div>
+    <input id="menu-item-95" name="menu-item-95" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-95-meta menu-item-95-error" data-menu-quantity data-price="25000" data-size="40" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-96">Креветки с томатной сальсой в шоте</label>
+      <p class="menu-dish-meta" id="menu-item-96-meta">40 г · 250 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-96-error" hidden></p>
+    </div>
+    <input id="menu-item-96" name="menu-item-96" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-96-meta menu-item-96-error" data-menu-quantity data-price="25000" data-size="40" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-97">Мини шашлычок из курицы в соусе терияки</label>
+      <p class="menu-dish-meta" id="menu-item-97-meta">60 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-97-error" hidden></p>
+    </div>
+    <input id="menu-item-97" name="menu-item-97" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-97-meta menu-item-97-error" data-menu-quantity data-price="26000" data-size="60" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-98">Мини шашлычок из свиной шеи в кисло-сладком соусе</label>
+      <p class="menu-dish-meta" id="menu-item-98-meta">60 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-98-error" hidden></p>
+    </div>
+    <input id="menu-item-98" name="menu-item-98" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-98-meta menu-item-98-error" data-menu-quantity data-price="26000" data-size="60" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-99">Мини шашлычок из цыпленка в травах прованса</label>
+      <p class="menu-dish-meta" id="menu-item-99-meta">60 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-99-error" hidden></p>
+    </div>
+    <input id="menu-item-99" name="menu-item-99" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-99-meta menu-item-99-error" data-menu-quantity data-price="26000" data-size="60" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-100">Мини бургер с куриной котлеткой</label>
+      <p class="menu-dish-meta" id="menu-item-100-meta">135 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-100-error" hidden></p>
+    </div>
+    <input id="menu-item-100" name="menu-item-100" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-100-meta menu-item-100-error" data-menu-quantity data-price="26000" data-size="135" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-101">Мини бургер с говяжьей котлеткой</label>
+      <p class="menu-dish-meta" id="menu-item-101-meta">135 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-101-error" hidden></p>
+    </div>
+    <input id="menu-item-101" name="menu-item-101" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-101-meta menu-item-101-error" data-menu-quantity data-price="26000" data-size="135" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-102">Пирожок слоеный с курицей и сыром</label>
+      <p class="menu-dish-meta" id="menu-item-102-meta">30 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-102-error" hidden></p>
+    </div>
+    <input id="menu-item-102" name="menu-item-102" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-102-meta menu-item-102-error" data-menu-quantity data-price="18000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-103">Пирожок слоеный с капустой</label>
+      <p class="menu-dish-meta" id="menu-item-103-meta">30 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-103-error" hidden></p>
+    </div>
+    <input id="menu-item-103" name="menu-item-103" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-103-meta menu-item-103-error" data-menu-quantity data-price="18000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-104">Тарталетка с салатом из курицы с мандарином</label>
+      <p class="menu-dish-meta" id="menu-item-104-meta">70 г · 250 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-104-error" hidden></p>
+    </div>
+    <input id="menu-item-104" name="menu-item-104" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-104-meta menu-item-104-error" data-menu-quantity data-price="25000" data-size="70" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-105">Тарталетка с салатом оливье с лососем</label>
+      <p class="menu-dish-meta" id="menu-item-105-meta">70 г · 280 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-105-error" hidden></p>
+    </div>
+    <input id="menu-item-105" name="menu-item-105" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-105-meta menu-item-105-error" data-menu-quantity data-price="28000" data-size="70" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-106">Тарталетка с салатом из телятины и фасолью</label>
+      <p class="menu-dish-meta" id="menu-item-106-meta">70 г · 270 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-106-error" hidden></p>
+    </div>
+    <input id="menu-item-106" name="menu-item-106" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-106-meta menu-item-106-error" data-menu-quantity data-price="27000" data-size="70" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-107">Пирожок слоеный с картофелем и грибами</label>
+      <p class="menu-dish-meta" id="menu-item-107-meta">30 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-107-error" hidden></p>
+    </div>
+    <input id="menu-item-107" name="menu-item-107" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-107-meta menu-item-107-error" data-menu-quantity data-price="18000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-108">Тигровая креветка жаренная в беконе</label>
+      <p class="menu-dish-meta" id="menu-item-108-meta">30 г · 260 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-108-error" hidden></p>
+    </div>
+    <input id="menu-item-108" name="menu-item-108" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-108-meta menu-item-108-error" data-menu-quantity data-price="26000" data-size="30" data-unit="г" data-sample="0">
+  </li>
+<li class="menu-dish">
+    <div>
+      <label for="menu-item-109">Фруктовая шпажка</label>
+      <p class="menu-dish-meta" id="menu-item-109-meta">50 г · 180 ₽ за порцию</p>
+      <p class="menu-input-error" id="menu-item-109-error" hidden></p>
+    </div>
+    <input id="menu-item-109" name="menu-item-109" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0"
+      aria-describedby="menu-item-109-meta menu-item-109-error" data-menu-quantity data-price="18000" data-size="50" data-unit="г" data-sample="0">
+  </li></ul>
+            </details>
+            </div>
+          </section>
+          <section class="menu-receipt" id="menu-summary" aria-labelledby="menu-summary-title">
+            <h3 id="menu-summary-title">Ваш расчёт</h3>
+            <p class="menu-total" data-menu-result="total">0 ₽</p>
+            <p class="menu-receipt-note">Предварительная стоимость по меню</p>
+            <dl class="menu-receipt-lines">
+              <div><dt>Базовая подача</dt><dd data-menu-result="base">0 ₽</dd></div>
+              <div><dt>Добавленные блюда и напитки</dt><dd data-menu-result="extras">0 ₽</dd></div>
+              <div><dt>Обслуживание · 15%</dt><dd data-menu-result="service">0 ₽</dd></div>
+              <div><dt>Стоимость на гостя</dt><dd data-menu-result="perGuest">0 ₽</dd></div>
+              <div><dt>Еда на гостя</dt><dd data-menu-result="food">0 г</dd></div>
+              <div><dt>Напитки на гостя</dt><dd data-menu-result="drinks">0 л</dd></div>
+            </dl>
+            <p class="menu-receipt-note" data-menu-hint hidden>Проверьте количество гостей и порций.</p>
+            <p class="menu-receipt-note" data-menu-weight-hint hidden>Получилось больше 2 кг еды на гостя. Проверьте число гостей и количество порций.</p>
+            <button type="submit" class="primary plain-button" data-menu-download disabled>Скачать расчёт</button>
+          </section>
         </div>
-        <p class="form-note">Черновик можно скачать. Данные остаются в браузере до скачивания.</p>
-        <button class="primary plain-button" type="submit">Подготовить заявку</button>
-        </fieldset>
-        <noscript><p class="form-note">Для подготовки черновика включите JavaScript.</p></noscript>
-        <div class="request-result" data-request-result hidden>
-          <p role="status" data-request-status></p>
-          <a class="text-link" data-request-download download="sluchaynosti-request.txt">Скачать черновик</a>
-        </div>
+        <p class="menu-sr-only" role="status" data-menu-status></p>
       </form>
     </div>
-  </section></main>
-  <footer class="site-footer">
-    <div class="footer-panel">
-      <div class="footer-intro">
-        <p>Банкетная площадка в Перми</p>
-        <p>Свадьбы, корпоративы и частные праздники.</p>
-      </div>
-      <nav class="footer-columns" aria-label="Разделы сайта и адрес площадки">
-          <div class="footer-group">
-            <h2>Поводы</h2>
-            <ul><li><a class="footer-link" href="./weddings/">Свадьбы</a></li><li><a class="footer-link" href="./corporate/">Корпоративы</a></li></ul>
-          </div>
-<div class="footer-group">
-            <h2>Площадка</h2>
-            <ul><li><a class="footer-link" href="./spaces/">Пространства</a></li><li><a class="footer-link" href="./menu/">Кухня и меню</a></li><li><a class="footer-link" href="./stay/">Проживание</a></li></ul>
-          </div>
-<div class="footer-group">
-            <h2>Подготовка</h2>
-            <ul><li><a class="footer-link" href="./gallery/">Фото и видео</a></li><li><a class="footer-link" href="./prices/">Цены и услуги</a></li><li><a class="footer-link" href="./contacts/">Контакты</a></li></ul>
-          </div>
-        <div class="footer-group footer-visit">
-          <h2>Как добраться</h2>
-          <address>Пермь, ул. Космонавта Леонова, 61/1</address>
-          <a class="footer-link footer-map" href="https://yandex.ru/maps/?text=%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B0%20%D0%9B%D0%B5%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%2061%2F1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 10.5-7 10.5S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg> Открыть на карте</a>
-        </div>
-      </nav>
-      <img class="footer-watermark" src="./prototype/wordmark.svg?v=3" width="1376" height="222" alt="" loading="lazy" decoding="async">
-      <div class="footer-bottom">
-        <a class="footer-brand" href="./"><img src="./prototype/wordmark.svg?v=3" width="1376" height="222" alt="Случайности, главная"></a>
-        <a class="footer-link" href="./#event-calculator">Калькулятор</a>
-        <a class="footer-link footer-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
-      </div>
-    </div>
+  </section>
+  </main>
+  <footer class="launch-footer frame">
+    <a class="launch-wordmark" href="#top" aria-label="Случайности, в начало страницы">
+      <img src="./prototype/wordmark.svg?v=3" width="1376" height="222" alt="">
+    </a>
+    <p>Банкетная площадка в Перми</p>
   </footer>
 </body>
 </html>
