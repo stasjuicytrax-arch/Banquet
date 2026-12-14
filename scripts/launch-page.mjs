@@ -37,8 +37,8 @@ export function launchPage({ menuCalculator }) {
         <a class="primary tonal plain-button" href="#menu-calculator">Рассчитать меню</a>
       </div>
       <figure class="launch-poster">
-        <img src="./prototype/project-media/opening-poster.jpg" width="905" height="1280" fetchpriority="high"
-          alt="Афиша новой площадки «Случайности» с изображением купольного шатра на закате">
+        <img src="./prototype/project-media/opening-poster.jpg?v=2" width="2480" height="3508" fetchpriority="high"
+          alt="Афиша «Случайностей». Выпускные от 3 000 рублей на человека, свадьбы под ключ за 650 000 рублей.">
       </figure>
     </section>
     <section class="launch-location" id="location" aria-labelledby="launch-location-title">
