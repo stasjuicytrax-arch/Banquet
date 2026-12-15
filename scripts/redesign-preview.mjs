@@ -12,7 +12,7 @@ const port = Number(process.argv[2] ?? 4338);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Укажите порт от 1 до 65535.');
 
 const publicDirectories = new Set([
-  'redesign', 'prototype', 'design', 'contacts', 'corporate', 'gallery', 'menu', 'prices', 'spaces', 'stay', 'weddings',
+  'redesign', 'opening', 'prototype', 'design', 'contacts', 'corporate', 'gallery', 'menu', 'prices', 'spaces', 'stay', 'weddings',
 ]);
 const contentTypes = new Map(Object.entries({
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -151,6 +151,6 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`Предпросмотр: http://127.0.0.1:${port}/redesign/`);
+  console.log(`Предпросмотр: http://127.0.0.1:${port}/`);
   console.log(`Архив заявок: ${archiveDir}`);
 });

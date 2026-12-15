@@ -1,4 +1,4 @@
-export function launchPage({ menuCalculator }) {
+export function launchPage({ menuCalculator, base = './' }) {
   return `<!doctype html>
 <html lang="ru" class="launch-document">
 <head>
@@ -6,26 +6,28 @@ export function launchPage({ menuCalculator }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f2ee">
   <meta name="robots" content="noindex">
-  <meta name="description" content="«Случайности» — новая банкетная площадка в Перми с купольным шатром до 200 гостей. Открытие запланировано на апрель 2027 года.">
+  <meta name="description" content="«Случайности» — новая банкетная площадка в Перми с купольным шатром на 150 гостей для банкета. Открытие запланировано на апрель 2027 года.">
   <title>Случайности · Новая банкетная площадка в Перми</title>
-  <link rel="preload" href="./prototype/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./prototype/site-effects.css?v=4">
-  <link rel="stylesheet" href="./prototype/fonts/fonts.css?v=2">
-  <link rel="stylesheet" href="./prototype/site.css?v=22">
-  <link rel="stylesheet" href="./prototype/menu-calculator.css?v=2">
-  <link rel="stylesheet" href="./prototype/launch-page.css?v=1">
-  <script src="./prototype/menu-calculator.js?v=3" defer></script>
+  <link rel="preload" href="${base}prototype/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${base}prototype/site-effects.css?v=4">
+  <link rel="stylesheet" href="${base}prototype/fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="${base}prototype/site.css?v=22">
+  <link rel="stylesheet" href="${base}prototype/menu-calculator.css?v=2">
+  <link rel="stylesheet" href="${base}prototype/launch-page.css?v=1">
+  <script src="${base}prototype/menu-calculator.js?v=3" defer></script>
 </head>
 <body id="top" class="launch-page">
   <div class="site-grain" aria-hidden="true"></div>
   <a class="skip" href="#main">К содержанию</a>
   <header class="launch-header frame">
     <a class="launch-wordmark" href="#top" aria-label="Случайности, в начало страницы">
-      <img src="./prototype/wordmark.svg?v=3" width="1376" height="222" alt="">
+      <img src="${base}prototype/wordmark.svg?v=3" width="1376" height="222" alt="">
     </a>
     <nav aria-label="Разделы сайта">
       <a href="#location">Площадка</a>
-      <a href="#menu-calculator">Калькулятор меню</a>
+      <a href="#menu-calculator">Меню</a>
+      <a href="${base}redesign/#events">События</a>
+      <a href="${base}redesign/#contacts">Как добраться</a>
     </nav>
   </header>
   <main id="main">
@@ -37,7 +39,7 @@ export function launchPage({ menuCalculator }) {
         <a class="primary tonal plain-button" href="#menu-calculator">Рассчитать меню</a>
       </div>
       <figure class="launch-poster">
-        <img src="./prototype/project-media/opening-poster.jpg?v=2" width="2480" height="3508" fetchpriority="high"
+        <img src="${base}prototype/project-media/opening-poster.jpg?v=2" width="2480" height="3508" fetchpriority="high"
           alt="Афиша «Случайностей». Выпускные от 3 000 рублей на человека, свадьбы под ключ за 650 000 рублей.">
       </figure>
     </section>
@@ -50,7 +52,7 @@ export function launchPage({ menuCalculator }) {
         <dl class="launch-facts">
           <div class="launch-capacity">
             <dt>Купольный шатёр</dt>
-            <dd>До <strong>200</strong> гостей</dd>
+            <dd>До <strong>150</strong> гостей на банкете</dd>
           </div>
           <div>
             <dt>Своя кухня</dt>
@@ -62,7 +64,7 @@ export function launchPage({ menuCalculator }) {
           </div>
           <div>
             <dt>Парковка</dt>
-            <dd>15 машиномест</dd>
+            <dd>20 машиномест</dd>
           </div>
         </dl>
       </div>
@@ -72,7 +74,7 @@ export function launchPage({ menuCalculator }) {
   </main>
   <footer class="launch-footer frame">
     <a class="launch-wordmark" href="#top" aria-label="Случайности, в начало страницы">
-      <img src="./prototype/wordmark.svg?v=3" width="1376" height="222" alt="">
+      <img src="${base}prototype/wordmark.svg?v=3" width="1376" height="222" alt="">
     </a>
     <p>Банкетная площадка в Перми</p>
   </footer>

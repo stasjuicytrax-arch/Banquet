@@ -3,11 +3,12 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { menuCalculator } from './menu-calculator.mjs';
 import { launchPage } from './launch-page.mjs';
+import { renderRedesign } from './build-redesign.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const edition = process.argv[2] ?? '--launch';
-if (process.argv.length > 3 || !['--launch', '--full'].includes(edition)) {
-  throw new Error('Usage: node scripts/build-site.mjs [--launch|--full]');
+const edition = process.argv[2] ?? '--redesign';
+if (process.argv.length > 3 || !['--redesign', '--launch', '--full'].includes(edition)) {
+  throw new Error('Usage: node scripts/build-site.mjs [--redesign|--launch|--full]');
 }
 const calculatorFields = await readFile(new URL('./calculator.html', import.meta.url), 'utf8');
 const address = 'Пермь, ул. Космонавта Леонова, 61/1';
@@ -653,7 +654,30 @@ const launchPages = [
   }),
 ];
 
-for (const [file, html] of edition === '--full' ? fullPages : launchPages) {
+const landingSections = {
+  weddings: ['wedding', 'Свадьба под ключ'],
+  corporate: ['events', 'Форматы мероприятий'],
+  spaces: ['tent', 'Посмотреть площадки'],
+  menu: ['menu-calculator', 'Рассчитать меню'],
+  gallery: ['tour', 'Смотреть видео территории'],
+  prices: ['tent', 'Цены площадок'],
+  contacts: ['contacts', 'Как добраться и контакты'],
+};
+const redesignPages = [
+  ['index.html', renderRedesign('./')],
+  ['prototype/calculator.html', launchRedirect('../#menu-calculator', 'Открыть калькулятор меню')],
+  ...routes.map(([id]) => {
+    const [section, label] = landingSections[id] ?? ['', 'Перейти на главную'];
+    const destination = section ? '../#' + section : '../';
+    return [id + '/index.html', launchRedirect(destination, label)];
+  }),
+];
+const editions = { '--redesign': redesignPages, '--launch': launchPages, '--full': fullPages };
+for (const [file, html] of [
+  ...editions[edition],
+  ['redesign/index.html', renderRedesign()],
+  ['opening/index.html', launchPage({ base: '../', menuCalculator: () => menuCalculator({ expandSalads: false }) })],
+]) {
   const destination = resolve(root, file);
   await mkdir(dirname(destination), { recursive: true });
   await writeFile(destination, html.replace(/[ \t]+$/gm, ''), 'utf8');

@@ -12,10 +12,10 @@
   <link rel="stylesheet" href="../prototype/site.css?v=22">
   <link rel="stylesheet" href="../prototype/menu-calculator.css?v=2">
   <link rel="stylesheet" href="../prototype/redesign-menu.css?v=1">
-  <link rel="stylesheet" href="./landing.css?v=1">
+  <link rel="stylesheet" href="../redesign/landing.css?v=2">
   <script src="../prototype/menu-calculator.js?v=3" defer></script>
   <script src="../prototype/redesign-menu.js?v=1" defer></script>
-  <script src="./landing.js?v=1" defer></script>
+  <script src="../redesign/landing.js?v=2" defer></script>
 </head>
 <body class="rd-page" id="top">
   <div class="site-grain" aria-hidden="true"></div>
@@ -23,19 +23,20 @@
   <header class="rd-header">
     <div class="rd-frame rd-header-inner">
       <a class="rd-brand" href="#top" aria-label="Случайности, в начало"><img src="../prototype/wordmark-light.svg?v=3" width="1376" height="222" alt=""></a>
-      <nav class="rd-desktop-nav" aria-label="Основная навигация"><a href="#about">О нас</a><a href="#tent">Шатёр на 150</a><a href="#summer">Летник на 60</a><a href="#restaurant">Ресторан на 50</a><a href="#menu-calculator">Меню</a><a href="#contacts">Контакты</a></nav>
+      <nav class="rd-desktop-nav" aria-label="Основная навигация"><a href="#about">О нас</a><a href="#tent">Шатёр на 150</a><a href="#summer">Летник на 60</a><a href="#restaurant">Ресторан на 50</a><a href="#menu-calculator">Меню</a><a href="#events">События</a><a href="#contacts">Контакты</a></nav>
       <a class="rd-header-phone" href="tel:+73422782210" aria-label="Позвонить: +7 342 278-22-10">+7 (342) 278-22-10</a>
       <details class="rd-mobile-nav">
         <summary>Меню <span aria-hidden="true"></span></summary>
-        <nav aria-label="Навигация по странице"><a href="#about">О нас</a><a href="#tent">Шатёр на 150</a><a href="#summer">Летник на 60</a><a href="#restaurant">Ресторан на 50</a><a href="#menu-calculator">Меню</a><a href="#contacts">Контакты</a><a href="tel:+73422782210">+7 (342) 278-22-10</a></nav>
+        <nav aria-label="Навигация по странице"><a href="#about">О нас</a><a href="#tent">Шатёр на 150</a><a href="#summer">Летник на 60</a><a href="#restaurant">Ресторан на 50</a><a href="#menu-calculator">Меню</a><a href="#events">События</a><a href="#contacts">Контакты</a><a href="tel:+73422782210">+7 (342) 278-22-10</a></nav>
       </details>
     </div>
   </header>
   <main id="main">
+    <div id="location" aria-hidden="true"></div>
     <section class="rd-hero" id="about" aria-labelledby="rd-title">
       <picture class="rd-hero-photo">
-        <source media="(max-width: 640px)" srcset="media/hero-mobile.webp">
-        <img src="media/hero-wide.webp" width="1920" height="1200" fetchpriority="high" alt="Визуализация белого шатра «Случайности» с высокой аркой и праздничной сервировкой на закате">
+        <source media="(max-width: 640px)" srcset="../redesign/media/hero-mobile.webp">
+        <img src="../redesign/media/hero-wide.webp" width="1920" height="1200" fetchpriority="high" alt="Визуализация белого шатра «Случайности» с высокой аркой и праздничной сервировкой на закате">
       </picture>
       <div class="rd-frame rd-hero-inner">
         <div class="rd-hero-copy">
@@ -43,7 +44,7 @@
           <p>Площадка для свадеб, корпоративов и частных событий в Перми.</p>
           <div class="rd-actions"><a class="rd-action rd-action-light" href="https://t.me/st_help_event_bot">Узнать свободные даты<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a><a class="rd-action rd-action-ghost" href="tel:+73422782210">Позвонить<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
         </div>
-        <div class="rd-hero-meta"><div class="rd-social"><a href="https://vk.ru/sluchaynosty">ВКонтакте</a><a href="https://t.me/st_help_event_bot">Telegram-бот</a><a href="#contacts">MAX</a></div><span>Визуализация шатра</span></div>
+        <div class="rd-hero-meta"><div class="rd-social"><a href="https://vk.ru/sluchaynosty">ВКонтакте</a><a href="https://t.me/st_help_event_bot">Telegram-бот</a><a href="#contacts" aria-label="Номер для связи в MAX">MAX</a></div><span>Визуализация шатра</span></div>
       </div>
     </section>
 
@@ -58,19 +59,22 @@
         <div><strong>9&nbsp;м</strong> высота купола</div>
       </div>
       <figure class="rd-tent-picture">
-        <img src="media/tent-detail.webp" width="1520" height="810" loading="lazy" decoding="async" alt="Высокая центральная арка, прозрачные боковые проёмы и освещение шатра">
+        <img src="../redesign/media/tent-detail.webp" width="1520" height="810" loading="lazy" decoding="async" alt="Высокая центральная арка, прозрачные боковые проёмы и освещение шатра">
         <figcaption>Визуализация шатра</figcaption>
       </figure>
       <div class="rd-tent-info">
         <p>Под высоким куполом можно разместить подвесной декор и устроить воздушное выступление. На территории есть дорожки и уличная мини-сцена.</p>
         <ul class="rd-feature-list"><li>Профессиональный звук и свет</li><li>Круглые столы, стулья и текстиль</li><li>Плотные прозрачные стенки на случай дождя и ветра</li></ul>
-        <a class="rd-action " href="https://t.me/st_help_event_bot">Узнать свободные даты<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+        <div class="rd-actions"><a class="rd-action " href="https://t.me/st_help_event_bot">Узнать свободные даты<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a><a class="rd-action rd-action-outline" href="#tour">Посмотреть шатёр<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
       </div>
     </section>
 
     <section class="rd-view rd-section" id="tour" aria-labelledby="rd-tour-title">
       <div class="rd-frame rd-view-inner">
-        <div><h2 id="rd-tour-title">Прогулка по территории</h2><p>Дорожки, уличная сцена и сервировка под шатром.</p></div>
+        <div><h2 id="rd-tour-title">Прогулка по территории</h2>
+          <p>Посмотрите летние дорожки, уличную мини-сцену и сервировку под куполом.</p>
+          <a class="rd-action rd-action-outline rd-view-action" href="../prototype/project-media/venue-tour.mp4" data-video-play>Смотреть видео <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+        </div>
         <figure>
           <video controls playsinline preload="none" width="1920" height="1080" poster="../prototype/project-media/venue-tour-poster.jpg" aria-label="Визуализация территории Случайностей">
             <source src="../prototype/project-media/venue-tour.mp4" type="video/mp4">
@@ -87,10 +91,11 @@
           <h2 id="rd-wedding-title">Свадьба под ключ</h2>
           <p class="rd-offer-price"><strong>650&nbsp;000&nbsp;₽</strong><span>пакет на 60 гостей</span></p>
           <p>Возьмём на себя подготовку, церемонию и весь вечер.</p>
-          <a class="rd-action rd-action-light" href="https://t.me/st_help_event_bot">Узнать, свободна ли дата<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+          <div class="rd-actions"><a class="rd-action rd-action-light" href="https://t.me/st_help_event_bot">Узнать, свободна ли дата<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a><a class="rd-action rd-action-ghost" href="#wedding-package">Посмотреть, что входит<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
         </div>
-        <div class="rd-offer-list"><h3>Что входит</h3>
+        <div class="rd-offer-list" id="wedding-package"><h3>Всё включено</h3>
           <ul><li>Аренда площадки</li><li>Звук и свет</li><li>Кухня и алкоголь</li><li>Ведущий и диджей</li><li>Фотосъёмка</li><li>Декор</li><li>Церемония</li><li>Координация</li></ul>
+          <a class="rd-offer-poster" href="../prototype/project-media/opening-poster.jpg?v=2">Открыть афишу <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
         </div>
       </div>
     </section>
@@ -108,12 +113,13 @@
         <figure><img src="../prototype/restaurant-reference.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Ресторан с мягкими сиденьями и сервированным общим столом"><figcaption>Иллюстрация интерьера</figcaption></figure>
         <div class="rd-space-copy"><h2>Ресторан на 50 гостей</h2>
           <p class="rd-rate"><strong>Без аренды</strong></p>
-          <ul class="rd-feature-list"><li>Уютный зал на втором этаже</li><li>Мягкие диваны и стулья</li><li>Индивидуальная расстановка столов</li><li>Профессиональный звук и свет</li></ul>
+          <ul class="rd-feature-list"><li>Уютный зал на втором этаже</li><li>Мягкие диваны и стулья</li><li>Столы по индивидуальному заказу</li><li>Профессиональный звук и свет</li></ul>
           <div class="rd-actions"><a class="rd-action " href="#menu-calculator">Посмотреть меню<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a><a class="rd-action rd-action-outline" href="https://t.me/st_help_event_bot">Обсудить банкет<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
         </div>
       </article>
     </section>
 
+    <div id="event-calculator" aria-hidden="true"></div>
     <div data-redesign-menu>
     <section class="menu-calculator" id="menu-calculator" aria-labelledby="menu-calculator-title">
     <div class="frame section">
@@ -1006,35 +1012,38 @@
     </section>
 
     <section class="rd-frame rd-section rd-events" id="events" aria-labelledby="rd-events-title">
-      <div class="rd-events-head"><h2 id="rd-events-title">Что будем праздновать?</h2><a class="rd-action rd-action-outline" href="https://t.me/st_help_event_bot">Обсудить мероприятие<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
+      <h2 id="rd-events-title">Что будем праздновать?</h2>
+      <p class="rd-section-intro">Соберём коллег за одним столом, устроим концерт под куполом или начнём день с йоги. Подберём пространство под ваш формат, количество гостей и программу.</p>
       <div class="rd-event-grid"><article>
         <img src="../prototype/project-media/dance-terrace.jpg" width="2400" height="1792" loading="lazy" decoding="async" alt="">
-        <h3>Корпоративы и дни рождения</h3><p>Банкет с ведущим, выступлениями и танцами.</p>
+        <h3>Корпоративы и дни рождения</h3><p>Соберите команду на ужин с ведущим, выступлениями и танцами. У шатра есть место и для банкетных столов, и для вечерней программы.</p>
       </article><article>
-        <img src="media/teambuilding.webp" width="1120" height="840" loading="lazy" decoding="async" alt="">
-        <h3>Тимбилдинги</h3><p>Командные задания на улице, ужин за общим столом.</p>
+        <img src="../redesign/media/teambuilding.webp" width="1120" height="840" loading="lazy" decoding="async" alt="">
+        <h3>Тимбилдинги</h3><p>Начните с командных заданий на улице, а после соберитесь за общим столом в летнике или шатре.</p>
       </article><article>
-        <img src="media/yoga.webp" width="1120" height="840" loading="lazy" decoding="async" alt="">
-        <h3>Йога и практики</h3><p>Утренняя йога и встречи клубов на свежем воздухе.</p>
+        <img src="../redesign/media/yoga.webp" width="1120" height="840" loading="lazy" decoding="async" alt="">
+        <h3>Йога и практики</h3><p>Утренняя йога, дыхательная практика или встреча клуба. На летней территории можно провести занятие на свежем воздухе.</p>
       </article><article>
         <img src="../prototype/dance-panorama.png" width="1919" height="820" loading="lazy" decoding="async" alt="">
-        <h3>Концерты</h3><p>Живая музыка под куполом или на уличной мини-сцене.</p>
+        <h3>Концерты</h3><p>Живая музыка под куполом или выступление на уличной мини-сцене. Формат подберём под артиста и количество зрителей.</p>
       </article><article>
-        <img src="media/conference.webp" width="1120" height="840" loading="lazy" decoding="async" alt="">
-        <h3>Конференции</h3><p>Презентации и выступления. До 180 человек при театральной рассадке.</p>
+        <img src="../redesign/media/conference.webp" width="1120" height="840" loading="lazy" decoding="async" alt="">
+        <h3>Конференции</h3><p>Презентации, деловые встречи и выступления спикеров. При театральной рассадке шатёр вмещает до 180 человек.</p>
       </article></div>
-      <p class="rd-event-caption">Визуализации форматов</p>
+      <div class="rd-events-end"><p class="rd-event-caption">Визуализации форматов</p><a class="rd-action rd-action-outline" href="https://t.me/st_help_event_bot">Обсудить своё мероприятие<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
     </section>
 
     <section class="rd-contacts rd-section" id="contacts" aria-labelledby="rd-contacts-title">
       <div class="rd-frame rd-contacts-inner">
-        <div><h2 id="rd-contacts-title">Приезжайте посмотреть площадку</h2>
+        <div><h2 id="rd-contacts-title">Приезжайте посмотреть «Случайности»</h2>
+          <p class="rd-section-intro">Позвоните или напишите, чтобы договориться о просмотре. Покажем шатёр, летник и ресторан, обсудим рассадку и подберём пространство для вашей программы.</p>
           <address>
             <p>Пермь, ул. Космонавта Леонова, 61/1</p>
             <a href="tel:+79028352210">+7 (902) 835-22-10</a><span>Мобильный · MAX и Telegram</span>
             <a href="tel:+73422782210">+7 (342) 278-22-10</a><span>Городской телефон</span>
           </address>
           <div class="rd-actions"><a class="rd-action rd-action-light" href="https://t.me/st_help_event_bot">Записаться на просмотр<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a><a class="rd-action rd-action-ghost" href="https://yandex.ru/maps/?rtext=~%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B0%20%D0%9B%D0%B5%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%2061%2F1&amp;rtt=auto">Построить маршрут<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div>
+          <div class="rd-social rd-contact-social" aria-label="Социальные сети"><a href="https://vk.ru/sluchaynosty">ВКонтакте</a><a href="https://t.me/st_help_event_bot">Telegram-бот</a></div>
         </div>
         <div class="rd-map">
           <iframe title="Площадка на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?text=%D0%9F%D0%B5%D1%80%D0%BC%D1%8C%2C%20%D1%83%D0%BB.%20%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82%D0%B0%20%D0%9B%D0%B5%D0%BE%D0%BD%D0%BE%D0%B2%D0%B0%2C%2061%2F1&amp;z=16" loading="lazy" width="640" height="450" allowfullscreen></iframe>

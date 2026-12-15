@@ -127,7 +127,7 @@
 .rd-action-outline { color: var(--rd-forest); border-color: currentColor; background: transparent; }
 .rd-action-outline:hover { background: #ebe2d7; }
 
-.rd-tent-head, .rd-events-head {
+.rd-tent-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -181,6 +181,7 @@
   align-items: center;
 }
 .rd-view p, .rd-parking p:not(.rd-parking-figure), .rd-offer p:not(.rd-offer-price) { margin-top: 14px; max-width: 39ch; }
+.rd-view-action { margin-top: 19px; }
 .rd-view video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: var(--rd-forest); }
 .rd-offer, .rd-contacts, .rd-footer { color: var(--rd-paper); background: var(--rd-forest); }
 .rd-offer-inner {
@@ -207,6 +208,7 @@
   list-style: none;
 }
 .rd-offer-list li { padding-block: 10px; border-top: 1px solid rgb(249 242 238 / .34); }
+.rd-offer-poster { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
 
 .rd-spaces { display: grid; gap: clamp(50px, 10vw, 135px); }
 .rd-space {
@@ -254,9 +256,13 @@
 .rd-event-grid article:nth-child(-n + 2) img { aspect-ratio: 1.58; }
 .rd-event-grid h3 { margin-top: 10px; }
 .rd-event-grid p { margin-top: 5px; max-width: 40ch; }
-.rd-event-caption { margin-top: 20px; font-size: .87rem; }
+.rd-section-intro { max-width: 62ch; margin-top: 16px; }
+.rd-events-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 23px; }
+.rd-event-caption { font-size: .87rem; }
 
 .rd-contacts-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px clamp(26px, 6vw, 84px); align-items: end; }
+.rd-contact-social { margin-top: 11px; }
+.rd-contact-social a { display: inline-flex; align-items: center; min-height: 44px; }
 .rd-contacts address { display: grid; margin-block: 20px 24px; gap: 5px; }
 .rd-contacts address a { font-family: var(--display-face); font-size: clamp(1.35rem, 2.8vw, 2rem); width: fit-content; }
 .rd-contacts address span { color: #f2dac2; font-size: .88rem; }
@@ -266,7 +272,7 @@
 .rd-footer { background: var(--rd-forest-deep); }
 .rd-footer-inner { flex-wrap: wrap; padding-block: 10px; }
 
-@media (max-width: 1090px) {
+@media (max-width: 1160px) {
   .rd-desktop-nav { display: none; }
   .rd-mobile-nav { display: block; }
   .rd-mobile-nav summary {
