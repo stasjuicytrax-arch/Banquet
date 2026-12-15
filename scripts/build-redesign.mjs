@@ -28,6 +28,7 @@ const events = [
 
 export function renderRedesign(base = '../') {
   const media = `${base}prototype/project-media/`;
+  const poster = media + 'opening-poster.jpg?v=2';
   return `<!doctype html>
 <html lang="ru" class="rd-document">
 <head>
@@ -42,7 +43,7 @@ export function renderRedesign(base = '../') {
   <link rel="stylesheet" href="${base}prototype/site.css?v=22">
   <link rel="stylesheet" href="${base}prototype/menu-calculator.css?v=2">
   <link rel="stylesheet" href="${base}prototype/redesign-menu.css?v=1">
-  <link rel="stylesheet" href="${base}redesign/landing.css?v=2">
+  <link rel="stylesheet" href="${base}redesign/landing.css?v=3">
   <script src="${base}prototype/menu-calculator.js?v=3" defer></script>
   <script src="${base}prototype/redesign-menu.js?v=1" defer></script>
   <script src="${base}redesign/landing.js?v=2" defer></script>
@@ -64,17 +65,17 @@ export function renderRedesign(base = '../') {
   <main id="main">
     <div id="location" aria-hidden="true"></div>
     <section class="rd-hero" id="about" aria-labelledby="rd-title">
-      <picture class="rd-hero-photo">
-        <source media="(max-width: 640px)" srcset="${base}redesign/media/hero-mobile.webp">
-        <img src="${base}redesign/media/hero-wide.webp" width="1920" height="1200" fetchpriority="high" alt="Визуализация белого шатра «Случайности» с высокой аркой и праздничной сервировкой на закате">
-      </picture>
       <div class="rd-frame rd-hero-inner">
+        <a class="rd-hero-poster" href="${poster}">
+          <img src="${poster}" width="2480" height="3508" fetchpriority="high"
+            alt="Афиша «Случайностей». Выпускные от 3 000 рублей на человека. Свадьбы под ключ за 650 000 рублей. Открыть афишу в полном размере.">
+        </a>
         <div class="rd-hero-copy">
           <h1 id="rd-title">Случайности<span>Место встречи</span></h1>
           <p>Площадка для свадеб, корпоративов и частных событий в Перми.</p>
           <div class="rd-actions">${action(telegram, 'Узнать свободные даты', 'rd-action-light')}${action(cityPhone, 'Позвонить', 'rd-action-ghost')}</div>
+          <div class="rd-social rd-hero-meta">${socialLinks}<a href="#contacts" aria-label="Номер для связи в MAX">MAX</a></div>
         </div>
-        <div class="rd-hero-meta"><div class="rd-social">${socialLinks}<a href="#contacts" aria-label="Номер для связи в MAX">MAX</a></div><span>Визуализация шатра</span></div>
       </div>
     </section>
 
@@ -125,7 +126,7 @@ export function renderRedesign(base = '../') {
         </div>
         <div class="rd-offer-list" id="wedding-package"><h3>Всё включено</h3>
           <ul><li>Аренда площадки</li><li>Звук и свет</li><li>Кухня и алкоголь</li><li>Ведущий и диджей</li><li>Фотосъёмка</li><li>Декор</li><li>Церемония</li><li>Координация</li></ul>
-          <a class="rd-offer-poster" href="${media}opening-poster.jpg?v=2">Открыть афишу ${arrow}</a>
+          <a class="rd-offer-poster" href="${poster}">Открыть афишу ${arrow}</a>
         </div>
       </div>
     </section>
