@@ -35,7 +35,7 @@ export function renderRedesign(base = '../') {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#263a31">
+  <meta name="theme-color" content="#fae5e2">
   <meta name="description" content="«Случайности» в Перми. Купольный шатёр на 150 гостей, летник на 60 и ресторан на 50. Свадьбы, корпоративы и частные события.">
   <title>Случайности — банкетная площадка в Перми</title>
   <link rel="stylesheet" href="${base}prototype/site-effects.css?v=4">
@@ -43,7 +43,7 @@ export function renderRedesign(base = '../') {
   <link rel="stylesheet" href="${base}prototype/site.css?v=22">
   <link rel="stylesheet" href="${base}prototype/menu-calculator.css?v=2">
   <link rel="stylesheet" href="${base}prototype/redesign-menu.css?v=1">
-  <link rel="stylesheet" href="${base}redesign/landing.css?v=3">
+  <link rel="stylesheet" href="${base}redesign/landing.css?v=4">
   <script src="${base}prototype/menu-calculator.js?v=3" defer></script>
   <script src="${base}prototype/redesign-menu.js?v=1" defer></script>
   <script src="${base}redesign/landing.js?v=2" defer></script>
@@ -53,7 +53,7 @@ export function renderRedesign(base = '../') {
   <a class="skip" href="#main">К содержанию</a>
   <header class="rd-header">
     <div class="rd-frame rd-header-inner">
-      <a class="rd-brand" href="#top" aria-label="Случайности, в начало"><img src="${base}prototype/wordmark-light.svg?v=3" width="1376" height="222" alt=""></a>
+      <a class="rd-brand" href="#top" aria-label="Случайности, в начало"><img src="${base}prototype/wordmark.svg?v=3" width="1376" height="222" alt=""></a>
       <nav class="rd-desktop-nav" aria-label="Основная навигация">${links}</nav>
       <a class="rd-header-phone" href="${cityPhone}" aria-label="Позвонить: +7 342 278-22-10">+7 (342) 278-22-10</a>
       <details class="rd-mobile-nav">
@@ -65,18 +65,26 @@ export function renderRedesign(base = '../') {
   <main id="main">
     <div id="location" aria-hidden="true"></div>
     <section class="rd-hero" id="about" aria-labelledby="rd-title">
-      <div class="rd-frame rd-hero-inner">
-        <a class="rd-hero-poster" href="${poster}">
-          <img src="${poster}" width="2480" height="3508" fetchpriority="high"
-            alt="Афиша «Случайностей». Выпускные от 3 000 рублей на человека. Свадьбы под ключ за 650 000 рублей. Открыть афишу в полном размере.">
-        </a>
-        <div class="rd-hero-copy">
-          <h1 id="rd-title">Случайности<span>Место встречи</span></h1>
-          <p>Площадка для свадеб, корпоративов и частных событий в Перми.</p>
-          <div class="rd-actions">${action(telegram, 'Узнать свободные даты', 'rd-action-light')}${action(cityPhone, 'Позвонить', 'rd-action-ghost')}</div>
-          <div class="rd-social rd-hero-meta">${socialLinks}<a href="#contacts" aria-label="Номер для связи в MAX">MAX</a></div>
-        </div>
+      <div class="rd-frame rd-hero-intro">
+        <h1 id="rd-title">
+          <span class="rd-hero-wordmark">
+            <img src="${base}prototype/wordmark.svg?v=3" width="1376" height="222" alt="Случайности">
+            <span class="rd-hero-dove" aria-hidden="true"></span>
+          </span>
+          <span class="rd-hero-title-line">Место встречи</span>
+        </h1>
+        <p>Площадка для свадеб, корпоративов и частных событий в Перми.</p>
+        <div class="rd-actions">${action(telegram, 'Узнать свободные даты')}${action(cityPhone, 'Позвонить', 'rd-action-outline')}</div>
       </div>
+      <figure class="rd-hero-scene">
+        <picture>
+          <source media="(max-width: 640px)" srcset="${base}redesign/media/hero-mobile.webp">
+          <img src="${base}redesign/media/hero-wide.webp" width="1920" height="1200" fetchpriority="high"
+            alt="Белый купольный шатёр с гирляндами, праздничными столами и гостями на закате">
+        </picture>
+        <figcaption class="rd-frame rd-hero-caption">Визуализация шатра</figcaption>
+      </figure>
+      <div class="rd-frame rd-social rd-hero-meta">${socialLinks}<a href="#contacts" aria-label="Номер для связи в MAX">MAX</a></div>
     </section>
 
     <section class="rd-frame rd-section rd-tent" id="tent" aria-labelledby="rd-tent-title">
