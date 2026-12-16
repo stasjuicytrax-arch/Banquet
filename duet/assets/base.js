@@ -18,7 +18,7 @@ document.body.insertAdjacentHTML('beforeend',`
 $$('[data-call]').forEach(t=>t.onclick=()=>$('#contact').showModal())
 const movie=$('.film video')
 $$('[data-film]').forEach(t=>t.onclick=()=>{
- movie.src='assets/a/'+t.dataset.film+'-tour.mp4'
+ movie.src='/duet/assets/a/'+t.dataset.film+'-tour.mp4'
  $('.film').showModal()
  movie.play().catch(()=>{})
 })
@@ -32,7 +32,7 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
 }),{threshold:.08})
 $$('[data-enter]').forEach(el=>observer.observe(el))
 function swap(img,pic,alt){
- img.src='assets/a/'+pic
+ img.src='/duet/assets/a/'+pic
  img.alt=alt
  if(!reduce.matches)img.animate([{opacity:.44,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],{duration:700,easing:'ease-out'})
 }
