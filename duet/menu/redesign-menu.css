@@ -1,0 +1,81 @@
+.redesign-menu-actions {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.menu-receipt .redesign-menu-actions button { margin: 0; }
+.redesign-menu-receipt-feedback:empty { margin: 0; }
+.redesign-menu-offline { margin: 0; }
+.menu-receipt .redesign-menu-actions:not([data-static-preview]) [data-menu-download] {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--paper);
+}
+.menu-receipt .redesign-menu-actions:not([data-static-preview]) [data-menu-download]:enabled:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.redesign-menu-dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: clamp(18px, 5vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.redesign-menu-dialog::backdrop { background: rgb(20 30 25 / .58); }
+
+.redesign-menu-dialog-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.redesign-menu-dialog h3 { margin: 0; font-size: clamp(1.24rem, 3.9vw, 1.65rem); }
+.redesign-menu-dialog h3:focus,
+.redesign-menu-feedback:focus { outline: none; }
+.redesign-menu-selection { margin: 8px 0 18px; font-variant-numeric: tabular-nums; }
+
+.redesign-menu-contact { display: grid; gap: 6px; }
+.redesign-menu-contact label { font-weight: 650; }
+.redesign-menu-contact label span { font-size: .88rem; color: var(--muted); font-weight: 400; }
+.redesign-menu-contact input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.redesign-menu-contact p { margin: 0 0 8px; color: var(--muted); font-size: .88rem; }
+.redesign-menu-contact button { justify-self: start; margin-top: 10px; }
+.redesign-menu-contact button:disabled { opacity: .64; cursor: default; }
+.redesign-menu-feedback:not(:empty) { margin-top: 14px; }
+.redesign-menu-feedback[data-state="error"] { color: var(--accent-strong, #93433d); }
+.redesign-menu-feedback[data-state="success"] { overflow-wrap: anywhere; }
+.redesign-menu-link {
+  flex: none;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  cursor: pointer;
+}

@@ -1,0 +1,151 @@
+/* The approved Duet palette and type apply to the complete brief. */
+.hero header {gap: var(--sp4)}
+.hero header > nav {gap: clamp(12px,1.55vw,28px);font-size:clamp(12px,1.05vw,17px)}
+.mobile-nav {display:none}
+.lead {margin-top:clamp(32px,5.2svh,78px)}
+.lead p {max-width:31ch}
+.hero-actions,.actions,.socials {display:flex;flex-wrap:wrap;align-items:center;gap:8px var(--sp5)}
+.hero-actions {margin-top:var(--sp6)}
+.hero-actions a,.socials a,.actions a {display:inline-flex;align-items:center}
+.socials a,.actions a:not(.action),.hero-actions a:not(.action),.contact-map a {text-decoration:underline;text-underline-offset:.25em}
+.socials {font-size:var(--ui);gap:0 var(--sp4);margin-top:var(--sp2)}
+.lead {pointer-events:auto}
+.hero .silk {height:24%;bottom:-1%}
+.album:not([data-track]) .portrait,.album[data-track="0"] .portrait {filter:none;object-position:58% center}
+.album[data-track="1"] .portrait {filter:grayscale(1);object-position:center 15%}
+
+.split,.tent-layout,.event-layout {display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(26px,5vw,90px);align-items:center}
+.split > *, .tent-layout > * {min-width:0}
+.tent .section-top {align-items:end;gap:var(--sp5)}
+.price small {display:block;font:650 var(--ui)/1.4 var(--sans);letter-spacing:0;margin-top:5px}
+.tent .price {text-align:right;flex-shrink:0}
+.tent-layout {align-items:stretch}
+.tent-layout figure,.venue figure,.event-layout figure {grid-area:auto;min-height:290px;aspect-ratio:auto}
+.tent-layout figure img {object-position:58% center}
+.tent-copy {padding-block:var(--sp3)}
+.capacity {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp3);margin:0 0 var(--sp5);border-bottom:1px solid #ffd1d177;padding-bottom:var(--sp5)}
+.capacity dt {font-size:clamp(32px,4.4vw,70px);font-weight:750;line-height:1;letter-spacing:-.06em}
+.capacity dd {margin:8px 0 0;color:var(--paper);font-size:var(--ui)}
+.feature-list {list-style:none;padding:0;margin:var(--sp5) 0}
+.feature-list li {border-top:1px solid var(--rule);padding:10px 0;font-size:var(--ui)}
+.tent .feature-list li {border-color:#ffd1d177}
+.tent .action {background:var(--blush);color:var(--wine)}
+.tent .action:hover {background:var(--paper)}
+.tour,.venue,.parking,.events,.contacts, #menu-calculator {padding-block:var(--section)}
+.tour {background:var(--wine);color:var(--blush);padding-top:0}
+.tour .wrap {border-top:1px solid #ffd1d177;padding-top:var(--section)}
+.tour h2,.venue h2,.contacts h2,.parking h2 {font-size:clamp(44px,5.7vw,107px)}
+.tour em {color:var(--paper)}
+.tour p,.contacts h2+p,.parking h2+p {margin-top:var(--sp5);max-width:44ch}
+.tour-image {position:relative;display:block;aspect-ratio:16/9}
+.tour-image span,.tour-image small {position:absolute;bottom:var(--sp4);background:#1a0d16db;color:var(--paper);padding:8px 12px}
+.tour-image span {left:var(--sp4)}
+.tour-image small {right:var(--sp4);font-size:12px}
+.wedding details .feature-list {margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:0 var(--sp4)}
+.venue-summer {background:var(--blush)}
+.venue-summer .split {grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.venue-restaurant {border-bottom:1px solid var(--rule)}
+.venue-restaurant .split {grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.venue figure {min-height:0;aspect-ratio:1.26}
+.venue-copy .price {margin-top:var(--sp5)}
+.parking {background:var(--wine);color:var(--blush)}
+.parking em {color:var(--paper)}
+.parking .split {grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.parking-number {font:400 clamp(150px,27vw,495px)/.7 var(--serif);letter-spacing:-.1em;color:var(--paper)}
+.events .section-intro {max-width:58ch;margin:var(--sp5) 0 var(--sp6)}
+.event-layout {grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--sp5) var(--gap);align-items:stretch}
+.event-layout figure {grid-row:1/3;min-height:0}
+.event-options {align-self:start;border-bottom:1px solid var(--rule)}
+.event-options button {display:block;width:100%;text-align:left;border-top:1px solid var(--rule);padding:14px 0;color:var(--ink);font-weight:700}
+.event-options button[aria-pressed=true],.event-options button:hover {color:var(--red)}
+.event-options button[aria-pressed=true]::before {content:'› ';font-weight:800}
+.event-detail {align-self:end}
+.event-detail p {margin-bottom:var(--sp4)}
+.contacts {background:var(--blush)}
+.contacts address {display:grid;justify-items:start;font-style:normal;margin-block:var(--sp6);gap:3px}
+.contacts address a {display:flex;align-items:center;font-size:clamp(19px,2.4vw,36px);font-weight:750;margin-top:var(--sp2)}
+.contacts address span {font-size:var(--ui);color:var(--muted)}
+.contact-map iframe {display:block;width:100%;height:auto;aspect-ratio:1.35;border:1px solid var(--rule)}
+.contact-map a {display:flex;align-items:center;margin-top:var(--sp2);font-size:var(--ui)}
+footer {padding:var(--sp5) 0;background:var(--blush);border-top:1px solid var(--rule)}
+footer .wrap {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sp4)}
+footer .wrap > a {display:inline-flex;align-items:center}
+footer .socials {margin:0}
+
+#menu-calculator,.redesign-menu-dialog {
+ --gift-surface:var(--paper);--line:var(--rule);--accent-strong:var(--error);
+ --sage-dark:var(--ink);--graphite:var(--wine);--surface:var(--blush);
+ --display-face:var(--sans)
+}
+#menu-calculator .menu-base,#menu-calculator .menu-receipt,#menu-calculator .menu-category ul,.redesign-menu-dialog,#menu-calculator input,.redesign-menu-contact input {border-radius:0}
+#menu-calculator .menu-base {background:var(--blush)}
+#menu-calculator input,.redesign-menu-contact input {min-height:52px}
+#menu-calculator h3 {font-size:clamp(23px,2.2vw,40px);line-height:1.15;letter-spacing:-.04em}
+#menu-calculator .menu-receipt [data-menu-download] {border:1px solid var(--paper);background:var(--wine)}
+#menu-calculator .menu-receipt [data-menu-download]:enabled:hover {background:var(--paper);color:var(--wine)}
+#menu-calculator .menu-summary-jump {background:var(--wine);color:var(--paper)}
+.redesign-menu-offline a {color:inherit;text-decoration:underline}
+.redesign-menu-contact[hidden] {display:none}
+
+@media(max-width:1050px){
+ .hero header > nav {display:none}
+ .mobile-nav {display:block;position:relative;border:0;z-index:5}
+ .mobile-nav summary {padding:0;gap:8px;text-decoration:underline;text-underline-offset:.25em}
+ .mobile-nav nav {position:absolute;top:100%;right:0;width:min(240px,87vw);padding:var(--sp3) var(--sp4);display:grid;background:var(--paper);border:1px solid var(--rule);gap:0}
+}
+@media(min-width:761px) and (max-height:800px){
+ .hero-actions {margin-top:var(--sp3)}.socials {margin-top:0}
+ .hero .lead {margin-top:var(--sp5)}
+ .hero .silk {height:18%;bottom:-1.5%}
+}
+@media(max-width:760px){
+ .hero header {gap:var(--sp2)}.hero header .logo {width:min(37vw,216px)}
+ .hero header > .action {font-size:12px;padding:10px 12px}
+ .hero header > .action span {display:none}
+ .lead {margin-top:0}
+ .lead p {max-width:28ch;margin-inline:auto}
+ .hero .stage {padding-block:14px;gap:5px}
+ .hero-actions,.hero .socials {justify-content:center;gap:0 var(--sp3);margin-top:var(--sp2);font-size:13px}
+ .hero-actions .action {font-size:13px;min-height:44px}
+ .hero .album {margin-block:0;max-width:min(53vw,26svh)}
+ .hero .silk {height:18%}
+ .split,.tent-layout,.venue-summer .split,.venue-restaurant .split,.parking .split,.event-layout {grid-template-columns:1fr;gap:var(--sp5)}
+ .tent .section-top {align-items:start}
+ .tent .section-top em {margin-left:0}
+ .tent .price {text-align:left}
+ .tent-layout figure {grid-row:1;min-height:0;aspect-ratio:1.35}
+ .tent-copy {padding:0}
+ .capacity dt {font-size:36px}
+ .tour h2,.venue h2,.contacts h2,.parking h2 {font-size:13vw}
+ .tour p,.contacts h2+p,.parking h2+p {margin-top:var(--sp4)}
+ .tour-image small {left:0;right:auto;bottom:100%;color:var(--blush);background:none;padding:0 0 3px}
+ .tour-image {margin-top:12px}
+ .parking-number {display:none}
+ .events h2 em {display:block}
+ .event-layout figure {grid-area:2/1/3/2;aspect-ratio:1.35}
+ .event-options {grid-row:1}
+ .contacts address {margin-block:var(--sp4)}
+ .contact-map iframe {aspect-ratio:1.17}
+ .wedding details .feature-list {gap:0 var(--sp3)}
+ footer .logo {width:min(150px,40vw)}
+ footer .socials {font-size:13px}
+}
+.redesign-menu-dialog .close {position:static;width:auto;height:auto;font:inherit}
+.skip-main {position:absolute;z-index:10;left:var(--gutter);top:var(--sp3);padding:10px 16px;background:var(--paper);transform:translateY(-200%)}
+.skip-main:focus {transform:none}
+.header-phone {display:inline-flex;align-items:center;color:var(--red);white-space:nowrap}
+.contact-aerial {grid-area:auto;aspect-ratio:1.55}
+.parking-inline-number {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:761px){.parking h2::first-letter {text-transform:uppercase}}
+@media(max-width:760px){
+ .hero header .logo {width:min(43vw,216px)}
+ .header-phone {display:none}
+ .parking-inline-number {position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+ .contact-aerial {aspect-ratio:1.3}
+}
+@media (max-width:760px) and (max-height:680px){
+ .hero header {height:58px}.hero .stage{padding-block:7px;gap:2px}
+ .hero .album {max-width:min(53vw,24svh)}
+ .hero .socials,.hero-actions {margin-top:0}
+ .hero .player {padding-top:4px}
+}

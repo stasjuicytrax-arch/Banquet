@@ -1,0 +1,33 @@
+:root{
+ --paper:#f9f4ed;--blush:#ffd1d1;--ink:#271b21;--wine:#4b1225;--red:#b6102c;
+ --rule:rgb(39 27 33 / 28%);--muted:#715057;--error:#991529;--success:#236342;
+ --sans:Manrope,Arial,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--mono:'IBM Plex Mono',monospace;
+ --display:750 40px/1.05 var(--sans);--body:clamp(16px,1.15vw,20px);--ui:clamp(14px,1.06vw,18px);
+ --sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;
+ --gutter:clamp(24px,4vw,112px);--gap:clamp(16px,2vw,40px);--max:1760px;
+ --section:clamp(74px,6.6vw,144px);--fast:180ms;--medium:450ms;--slow:850ms;--ease:cubic-bezier(.22,.72,.24,1)
+}
+body{font:500 var(--body)/1.52 var(--sans);letter-spacing:-.014em}
+main{overflow:clip}
+.wrap{width:min(calc(100% - 2*var(--gutter)),var(--max));margin-inline:auto}
+a,button,summary{min-height:44px}
+a,button{transition:color var(--fast),background-color var(--fast),scale var(--fast)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px;box-shadow:0 0 0 5px var(--paper)}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp4);padding:14px 24px;font:700 var(--ui)/1.25 var(--sans);background:var(--red);color:var(--paper);border-radius:100px;letter-spacing:-.02em}
+.action span{font-size:1.2em;line-height:1}
+.action:hover{background:var(--wine)}
+.mono{font:400 clamp(12px,.9vw,16px)/1.4 var(--mono);letter-spacing:.015em;font-variant-numeric:tabular-nums}
+main h1,main h2{font:750 min(7.7vw,154px)/1 var(--sans);letter-spacing:-.064em;word-spacing:.08em;margin-left:-.055em}
+em{display:inline-block;font:italic 400 1.28em/.82 var(--serif);letter-spacing:-.048em;word-spacing:0;color:var(--red)}
+summary{cursor:pointer;list-style:none;padding:17px 0;display:flex;align-items:center;justify-content:space-between;font-weight:650}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:24px;line-height:1}
+details[open] summary:after{content:'−'}
+details{border-block:1px solid var(--rule)}
+details p{padding:0 0 20px}
+dialog h2{font-size:clamp(30px,6vw,40px)}
+@media(max-width:760px){
+ :root{--gutter:5vw;--gap:16px;--section:56px}
+ main h2{font-size:14vw}
+ .action{padding:13px 18px;gap:10px}
+}
