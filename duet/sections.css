@@ -47,6 +47,22 @@
 .venue-restaurant {border-bottom:1px solid var(--rule)}
 .venue-restaurant .split {grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .venue figure {min-height:0;aspect-ratio:1.26}
+.venue figure.venue-poster {
+  aspect-ratio:auto;
+  width:100%;
+  justify-self:center;
+  background:transparent;
+}
+.venue figure.venue-poster img {
+  position:static;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+@media(min-width:761px){
+  .venue-summer .venue-poster {max-width:min(100%,74svh)}
+  .venue-restaurant .venue-poster {max-width:min(100%,59svh)}
+}
 .venue-copy .price {margin-top:var(--sp5)}
 .parking {background:var(--wine);color:var(--blush)}
 .parking em {color:var(--paper)}
